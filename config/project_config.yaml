@@ -1,81 +1,78 @@
 # =============================================================================
-# CONFIGURACIÓN DEL PROYECTO — Agencia COBOL/DB2 Bancario
+# CONFIGURACIÓN DEL PROYECTO — Agencia COBOL/CL/DB2 Bancario (IBM i / AS400)
 # =============================================================================
 # Rellena este fichero antes de iniciar cualquier requerimiento.
 # El [LÍDER TÉCNICO] y todos los agentes leerán estos valores como contexto.
 # =============================================================================
 
 entidad:
-  nombre: "[NOMBRE DE LA ENTIDAD]"          # Ej: Banco Ejemplo S.A.
-  codigo: "[SIGLA]"                          # Ej: BEJ  (prefijo de datasets)
-  pais: "[PAIS]"                             # Ej: ES
+  nombre: "BancoJuanma"                 # Nombre completo de la entidad
+  codigo: "[SIGLA]"                     # Ej: BJM  (prefijo de bibliotecas/objetos)
+  pais: "ES"
 
 plataforma:
-  zos_version: "[VERSION]"                   # Ej: z/OS 2.5
-  cobol_compiler: "[VERSION]"               # Ej: IBM Enterprise COBOL 6.4
-  db2_version: "[VERSION]"                   # Ej: DB2 for z/OS 13
-  cics_version: "[VERSION]"                  # Ej: CICS TS 6.1
-  ims_version: "[VERSION o N/A]"
-  mq_version: "[VERSION o N/A]"             # Ej: IBM MQ 9.3
+  ibmi_version: "[VERSION]"            # Ej: IBM i 7.5
+  cobol_version: "[VERSION]"           # Ej: ILE COBOL 7.5
+  db2_version: "DB2 for i"             # Integrado en IBM i OS
+  mq_version: "[VERSION o N/A]"        # Ej: IBM MQ 9.3 for IBM i
 
 entornos:
   dev:
-    lpar: "[LPAR_DEV]"
-    sysplex: "[SYSPLEX_DEV]"
-    db2_ssid: "[SSID_DEV]"
-    cics_applid: "[APPLID_DEV]"
-  int:
-    lpar: "[LPAR_INT]"
-    sysplex: "[SYSPLEX_INT]"
-    db2_ssid: "[SSID_INT]"
-    cics_applid: "[APPLID_INT]"
+    sistema: "[NOMBRE_SISTEMA_DEV]"    # Nombre del sistema IBM i / LPAR
+    biblioteca_fuentes: "[LIB]DEVSRC"  # Biblioteca con fuentes COBOL/CL
+    biblioteca_objetos: "[LIB]DEVOBJ"  # Biblioteca con objetos compilados
+    ssid_db2: "[DB2_CFG_DEV]"          # Configuración DB2 for i (si aplica)
+  test:
+    sistema: "[NOMBRE_SISTEMA_TEST]"
+    biblioteca_fuentes: "[LIB]TSTSRC"
+    biblioteca_objetos: "[LIB]TSTOBJ"
+    ssid_db2: "[DB2_CFG_TEST]"
   pre:
-    lpar: "[LPAR_PRE]"
-    sysplex: "[SYSPLEX_PRE]"
-    db2_ssid: "[SSID_PRE]"
-    cics_applid: "[APPLID_PRE]"
+    sistema: "[NOMBRE_SISTEMA_PRE]"
+    biblioteca_fuentes: "[LIB]PRESRC"
+    biblioteca_objetos: "[LIB]PREOBJ"
+    ssid_db2: "[DB2_CFG_PRE]"
   pro:
-    lpar: "[LPAR_PRO]"
-    sysplex: "[SYSPLEX_PRO]"
-    db2_ssid: "[SSID_PRO]"
-    cics_applid: "[APPLID_PRO]"
+    sistema: "[NOMBRE_SISTEMA_PRO]"
+    biblioteca_fuentes: "[LIB]PROSRC"
+    biblioteca_objetos: "[LIB]PROOBJ"
+    ssid_db2: "[DB2_CFG_PRO]"
 
 scm:
-  gestor: "[ENDEVOR / GIT-BRIDGE / OTRO]"  # Ej: Endevor
-  endevor:
-    environment_dev: "DEV"
-    environment_int: "INT"
-    environment_pre: "PRE"
-    environment_pro: "PRO"
-    system: "[SISTEMA_ENDEVOR]"
-    subsystem: "[SUBSISTEMA_ENDEVOR]"
+  gestor: "[RDI / ARCAD / ISPHERE / GIT]"   # Herramienta SCM principal
+  arcad:
+    entorno_dev:  "DEV"
+    entorno_test: "TEST"
+    entorno_pre:  "PRE"
+    entorno_pro:  "PRO"
   git:
-    repo_url: "[URL_REPOSITORIO]"
+    repo_url: "https://github.com/JuanmaLopezz/agency-agents-cobol"
     branch_main: "main"
-    branch_strategy: "gitflow"             # gitflow | trunk-based
+    branch_strategy: "gitflow"          # gitflow | trunk-based
 
 normativa:
-  pci_dss: true                            # true / false
+  pci_dss: true                         # true / false
   gdpr: true
   psd2: true
   basilea_iii: true
-  otras: []                                # Añadir normativas adicionales
+  otras: []                             # Añadir normativas adicionales
 
-prefijos_datasets:
-  # Convención: <entidad>.<entorno>.<tipo>.<nombre>
-  ejemplo: "BEJ.DEV.COBOL.FUENTES"
-  hlq_dev: "[HLQ].DEV"
-  hlq_int: "[HLQ].INT"
-  hlq_pre: "[HLQ].PRE"
-  hlq_pro: "[HLQ].PRO"
+naming_bibliotecas:
+  # Convención: <entidad><entorno><tipo>
+  # Ej: BJMDEVOBJ (BancoJuanma + DEV + OBJetos)
+  prefijo_entidad: "[SIGLA]"
+  ejemplo_fuentes: "BJMDEVSRC"
+  ejemplo_objetos: "BJMDEVOBJ"
 
-racf:
-  grupo_desarrolladores: "[RACF_GROUP_DEV]"
-  grupo_operaciones: "[RACF_GROUP_OPS]"
-  grupo_auditoria: "[RACF_GROUP_AUD]"
+seguridad_ibmi:
+  perfil_desarrolladores: "[PERFIL_DEV]"   # Ej: GRPDEV
+  perfil_operaciones:     "[PERFIL_OPS]"   # Ej: GRPOPS
+  perfil_auditoria:       "[PERFIL_AUD]"   # Ej: GRPAUD
+  lista_autorizacion_app: "[AUTL_APP]"     # *AUTL para la aplicación
+  journal_auditoria: "QAUDJRN"             # Siempre QAUDJRN en IBM i
 
 contactos:
-  lider_proyecto: "[NOMBRE]"
-  arquitecto_referencia: "[NOMBRE]"
-  dba_referencia: "[NOMBRE]"
-  responsable_seguridad: "[NOMBRE]"
+  lider_proyecto:          "[NOMBRE]"
+  arquitecto_referencia:   "[NOMBRE]"
+  dba_referencia:          "[NOMBRE]"
+  responsable_seguridad:   "[NOMBRE]"

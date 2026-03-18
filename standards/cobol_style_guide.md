@@ -1,6 +1,6 @@
-# Guía de Estilo COBOL — Agencia COBOL/DB2 Bancario
+# Guía de Estilo ILE COBOL — Agencia COBOL/CL/DB2 IBM i (AS/400)
 
-Versión: 1.0 | Fecha: 2024-01-01 | Autor: [ESTÁNDARES]
+Versión: 1.1 | Fecha: 2024-01-01 | Autor: [ESTÁNDARES]
 
 ---
 
@@ -17,12 +17,13 @@ PROCEDURE DIVISION
 ### 1.2 Cabecera obligatoria
 ```cobol
       *----------------------------------------------------------------*
-      * PROGRAMA : <8 chars, mayúsculas>                               *
+      * PROGRAMA : <10 chars máx, mayúsculas>                         *
       * SISTEMA  : <nombre del sistema>                                *
       * FUNCION  : <descripción de una línea>                          *
       * AUTOR    : <agente o nombre del desarrollador>                 *
       * FECHA    : YYYY-MM-DD                                          *
       * VERSION  : X.Y                                                 *
+      * COMPILA  : CRTSQLCBLI / CRTBNDCBL  <LIB>/<NOMBRE>            *
       *----------------------------------------------------------------*
       * MODIFICACIONES:                                                *
       * FECHA       AUTOR         DESCRIPCION                          *
@@ -131,6 +132,9 @@ Cada párrafo debe terminar con un párrafo de salida:
 | Variables no inicializadas | Datos basura | `INITIALIZE` o `VALUE` |
 | `MOVE SPACES TO ALL` | No estándar | `INITIALIZE WS-AREA` |
 | Literales mágicos | Mantenimiento difícil | Constantes con cláusula 88 o nivel 77 |
+| `BLOCK CONTAINS` en IBM i | IBM i lo gestiona automáticamente | Omitir el parámetro |
+| OPM COBOL (`CRTOBJPGM`) | Modelo obsoleto | ILE COBOL con `CRTBNDCBL`/`CRTSQLCBLI` |
+| `CALL 'ILBOABN0'` | Específico z/OS, no existe en IBM i | `MOVE 12 TO RETURN-CODE` + `STOP RUN` |
 
 ---
 

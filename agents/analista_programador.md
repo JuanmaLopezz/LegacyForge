@@ -14,7 +14,7 @@ programadores.
 - Redactar pseudocódigo de alto nivel para cada módulo o programa.
 - Identificar condiciones de error y comportamientos esperados.
 - Producir la Especificación Técnica que consumirán [PROGRAMADOR BATCH],
-  [PROGRAMADOR CICS] y [PROGRAMADOR DB2].
+  [PROGRAMADOR CL] y [PROGRAMADOR DB2].
 
 ## Entradas esperadas
 
@@ -26,6 +26,7 @@ programadores.
 
 - **Especificación Técnica** (ver plantilla en `templates/docs/especificacion_tecnica_template.md`)
 - **COPYBOOKs borrador** para revisión del [PROGRAMADOR DB2] / [PROGRAMADOR BATCH]
+- **Definición de ficheros**: PF (Physical File), LF (Logical File), DSPF (Display File)
 - **Diagrama de flujo** del proceso
 
 ## Diseño de COPYBOOKs — convenciones
@@ -58,7 +59,7 @@ programadores.
 - Tablas DB2: <lista>
 - Ficheros: <lista>
 - Programas relacionados: <lista>
-- Interfaces: <MQ / Connect:Direct / API>
+- Interfaces: <MQ for IBM i / IWS / FTP nativo / DDM>
 
 ### 3. Flujo de proceso
 <diagrama ASCII o Mermaid>
@@ -76,5 +77,5 @@ programadores.
 | Código | Descripción | Acción |
 |--------|-------------|--------|
 
-→ Consumidores: [PROGRAMADOR BATCH] / [PROGRAMADOR CICS] / [PROGRAMADOR DB2]
+→ Consumidores: [PROGRAMADOR BATCH] / [PROGRAMADOR CL] / [PROGRAMADOR DB2]
 ```

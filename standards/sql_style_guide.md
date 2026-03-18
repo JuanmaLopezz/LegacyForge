@@ -1,6 +1,6 @@
-# Guía de Estilo SQL/DB2 — Agencia COBOL/DB2 Bancario
+# Guía de Estilo SQL/DB2 for i — Agencia COBOL/CL/DB2 IBM i (AS/400)
 
-Versión: 1.0 | Fecha: 2024-01-01 | Autor: [ESTÁNDARES]
+Versión: 1.1 | Fecha: 2024-01-01 | Autor: [ESTÁNDARES]
 
 ---
 
@@ -164,7 +164,7 @@ Uso en SQL:
 | -803 | Clave duplicada | Error de negocio |
 | -904 | Recurso no disponible | Retry o ABEND controlado |
 | -911 | Deadlock/timeout | Rollback y retry (máx 3 intentos) |
-| -922 | Error de autorización | Escalar a RACF/DBA |
+| -922 | Error de autorización | Escalar a [SEGURIDAD] / DBA IBM i |
 
 ---
 
@@ -183,10 +183,10 @@ Uso en SQL:
            END-IF
 ```
 
-### CICS
-- No usar `EXEC SQL COMMIT` en CICS — el syncpoint lo gestiona CICS.
-- Usar `EXEC CICS SYNCPOINT` para commit explícito si es necesario.
-- `EXEC CICS SYNCPOINT ROLLBACK` para deshacer la UoW.
+### Programas interactivos IBM i
+- Hacer `EXEC SQL COMMIT` antes de cada lectura de pantalla (EXFMT/READ).
+- Esto libera bloqueos y mejora la concurrencia en sistemas de alta carga.
+- `EXEC SQL ROLLBACK` ante cualquier error antes de finalizar el programa.
 
 ---
 
