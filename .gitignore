@@ -1,0 +1,39 @@
+# Archivos de sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+*.iml
+
+# Credenciales y configuración sensible
+config/project_config.local.yaml
+*.key
+*.pem
+*.p12
+*.jks
+secrets/
+.env
+.env.*
+
+# Artefactos de compilación mainframe (no versionar binarios)
+*.load
+*.obj
+*.lst
+
+# Logs
+logs/
+*.log
+
+# Directorio de trabajo temporal
+workspaces/tmp/
+workspaces/*/tmp/
+
+# Archivos de backup
+*.bak
+*.orig

@@ -1,0 +1,81 @@
+# =============================================================================
+# CONFIGURACIÓN DEL PROYECTO — Agencia COBOL/DB2 Bancario
+# =============================================================================
+# Rellena este fichero antes de iniciar cualquier requerimiento.
+# El [LÍDER TÉCNICO] y todos los agentes leerán estos valores como contexto.
+# =============================================================================
+
+entidad:
+  nombre: "[NOMBRE DE LA ENTIDAD]"          # Ej: Banco Ejemplo S.A.
+  codigo: "[SIGLA]"                          # Ej: BEJ  (prefijo de datasets)
+  pais: "[PAIS]"                             # Ej: ES
+
+plataforma:
+  zos_version: "[VERSION]"                   # Ej: z/OS 2.5
+  cobol_compiler: "[VERSION]"               # Ej: IBM Enterprise COBOL 6.4
+  db2_version: "[VERSION]"                   # Ej: DB2 for z/OS 13
+  cics_version: "[VERSION]"                  # Ej: CICS TS 6.1
+  ims_version: "[VERSION o N/A]"
+  mq_version: "[VERSION o N/A]"             # Ej: IBM MQ 9.3
+
+entornos:
+  dev:
+    lpar: "[LPAR_DEV]"
+    sysplex: "[SYSPLEX_DEV]"
+    db2_ssid: "[SSID_DEV]"
+    cics_applid: "[APPLID_DEV]"
+  int:
+    lpar: "[LPAR_INT]"
+    sysplex: "[SYSPLEX_INT]"
+    db2_ssid: "[SSID_INT]"
+    cics_applid: "[APPLID_INT]"
+  pre:
+    lpar: "[LPAR_PRE]"
+    sysplex: "[SYSPLEX_PRE]"
+    db2_ssid: "[SSID_PRE]"
+    cics_applid: "[APPLID_PRE]"
+  pro:
+    lpar: "[LPAR_PRO]"
+    sysplex: "[SYSPLEX_PRO]"
+    db2_ssid: "[SSID_PRO]"
+    cics_applid: "[APPLID_PRO]"
+
+scm:
+  gestor: "[ENDEVOR / GIT-BRIDGE / OTRO]"  # Ej: Endevor
+  endevor:
+    environment_dev: "DEV"
+    environment_int: "INT"
+    environment_pre: "PRE"
+    environment_pro: "PRO"
+    system: "[SISTEMA_ENDEVOR]"
+    subsystem: "[SUBSISTEMA_ENDEVOR]"
+  git:
+    repo_url: "[URL_REPOSITORIO]"
+    branch_main: "main"
+    branch_strategy: "gitflow"             # gitflow | trunk-based
+
+normativa:
+  pci_dss: true                            # true / false
+  gdpr: true
+  psd2: true
+  basilea_iii: true
+  otras: []                                # Añadir normativas adicionales
+
+prefijos_datasets:
+  # Convención: <entidad>.<entorno>.<tipo>.<nombre>
+  ejemplo: "BEJ.DEV.COBOL.FUENTES"
+  hlq_dev: "[HLQ].DEV"
+  hlq_int: "[HLQ].INT"
+  hlq_pre: "[HLQ].PRE"
+  hlq_pro: "[HLQ].PRO"
+
+racf:
+  grupo_desarrolladores: "[RACF_GROUP_DEV]"
+  grupo_operaciones: "[RACF_GROUP_OPS]"
+  grupo_auditoria: "[RACF_GROUP_AUD]"
+
+contactos:
+  lider_proyecto: "[NOMBRE]"
+  arquitecto_referencia: "[NOMBRE]"
+  dba_referencia: "[NOMBRE]"
+  responsable_seguridad: "[NOMBRE]"
