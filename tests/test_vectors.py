@@ -17,6 +17,27 @@ class FixtureEncoder:
         return [[1.0, 0.0] if "saldo" in t else [0.0, 1.0] for t in texts]
 
 
+def test_model_change_can_retry_after_encoder_failure(tmp_path):
+    class Broken(FixtureEncoder):
+        identity = "b" * 64
+
+        def encode(self, texts):
+            raise RuntimeError("interrupted")
+
+    engine = Knowledge(Workspace(tmp_path, "project"))
+    (tmp_path / "a.md").write_text("saldo", encoding="utf-8")
+    engine.ingest("a.md")
+    original = Vectors(engine, FixtureEncoder())
+    original.rebuild()
+    with pytest.raises(RuntimeError):
+        Vectors(engine, Broken()).rebuild()
+    assert original.search("saldo")[0].text == "saldo"
+    replacement = FixtureEncoder()
+    replacement.identity = Broken.identity
+    rebuilt = Vectors(engine, replacement)
+    assert rebuilt.rebuild() == 1 and rebuilt.search("saldo")[0].text == "saldo"
+
+
 def test_vector_reconciliation(tmp_path):
     engine = Knowledge(Workspace(tmp_path, "alpha"))
     for name in ("saldo", "archivo"):

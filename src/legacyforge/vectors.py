@@ -67,10 +67,6 @@ class Vectors:
         with self.engine.connect(write=True) as db:
             client = self._client()
             name = "lf-" + self.encoder.identity[:40]
-            # One derived cache for this project. A model change discards incompatible vectors.
-            for c in client.list_collections():
-                if c.name != name:
-                    client.delete_collection(c.name)
             collection = client.get_or_create_collection(
                 name, embedding_function=None, metadata={"hnsw:space": "cosine"}
             )
@@ -87,6 +83,10 @@ class Vectors:
             stale = sorted(known)
             for i in range(0, len(stale), 512):
                 collection.delete(ids=stale[i : i + 512])
+            # Keep the previous model available until replacement embeddings are complete.
+            for other in client.list_collections():
+                if other.name != name:
+                    client.delete_collection(other.name)
             db.execute(
                 "UPDATE vector_state SET model=?, synced=generation", (self.encoder.identity,)
             )

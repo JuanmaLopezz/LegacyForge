@@ -167,7 +167,8 @@ def workflow(engine, ticket, symbol, query):
                 "",
             ]
         )
-        design += ["> " + line for line in h.text.splitlines()]
+        # Indented code blocks keep source Markdown, links and HTML inert.
+        design += ["    " + line for line in h.text.splitlines()]
     else:
         design.append(uncertainty[-1])
     design += [

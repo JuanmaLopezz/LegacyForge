@@ -54,6 +54,8 @@ def lex(text, fixed):
 
 def parse_member(workspace, path, format):
     data = workspace.read(path)
+    if len(data) > 1024 * 1024:
+        raise InputError("source member exceeds analysis limit")
     try:
         text = data.decode("utf-8-sig")
     except UnicodeError:

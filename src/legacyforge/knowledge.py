@@ -55,6 +55,8 @@ class Knowledge:
     @contextmanager
     def connect(self, write=False):
         path = self.workspace.state_file("catalog.sqlite")
+        for suffix in ("-wal", "-shm", "-journal"):
+            self.workspace.state_file("catalog.sqlite" + suffix)
         if write:
             path.parent.mkdir(parents=True, exist_ok=True)
         elif not path.is_file():
