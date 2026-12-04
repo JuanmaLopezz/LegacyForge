@@ -26,6 +26,9 @@ def parser():
     serve = cmds.add_parser("serve", help="start the optional local web interface")
     serve.add_argument("--port", type=int, default=8765)
     serve.add_argument(
+        "--model", type=Path, help="trusted local encoder for a prepared vector index"
+    )
+    serve.add_argument(
         "--container", action="store_true", help="listen on the isolated container network"
     )
     index = cmds.add_parser("index")
@@ -63,7 +66,7 @@ def run(args, engine):
             from .web import serve
         except ModuleNotFoundError as exc:
             raise InputError("install legacyforge[web] to run the local API") from exc
-        return serve(engine, args.port, args.container)
+        return serve(engine, args.port, args.container, args.model)
     if args.command == "kit":
         from .kit import create_kit
 

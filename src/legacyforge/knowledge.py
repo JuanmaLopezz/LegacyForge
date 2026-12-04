@@ -102,6 +102,8 @@ class Knowledge:
         return Hit(reference=ref, text=row["text"], score=score, strategy=strategy)
 
     def ingest(self, name: str, encoding="utf-8-sig") -> Document:
+        if Path(name).suffix.lower() not in SUPPORTED:
+            raise InputError("unsupported document format")
         return self._index(name, self.workspace.read(name), encoding, upload=False)
 
     def upload(self, filename: str, data: bytes, encoding="utf-8-sig") -> Document:
@@ -163,13 +165,13 @@ class Knowledge:
                     raise
                 except Exception:  # noqa: BLE001 - parser diagnostics can contain document text
                     raise InputError("document parsing failed") from None
-            db.execute(
+            revision = db.execute(
                 """INSERT INTO documents VALUES(?,?,1,?,CURRENT_TIMESTAMP)
                 ON CONFLICT(id) DO UPDATE SET key=excluded.key, version=version+1,
                 updated=CURRENT_TIMESTAMP WHERE documents.key IS NOT excluded.key""",
                 (doc_id, name, key),
             )
-            if upload:
+            if upload and revision.rowcount:
                 db.execute("INSERT OR REPLACE INTO uploads VALUES(?,?)", (doc_id, data))
             self._prune(db)
             row = db.execute("SELECT " + COLUMNS + JOIN + " WHERE d.id=?", (doc_id,)).fetchone()

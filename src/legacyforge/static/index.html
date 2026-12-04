@@ -8,7 +8,7 @@
 </section>
 <section id="library" hidden><div class="heading"><h1>Biblioteca local</h1><p id="counts"></p></div>
 <nav aria-label="Vistas"><button id="tab-search" aria-current="page">Buscar</button><button id="tab-docs">Documentos</button></nav>
-<section id="search-panel"><form id="search"><label for="query">Buscar en el proyecto</label><div class="row"><input id="query" type="search" maxlength="1000" required placeholder="Término, programa o COPYBOOK"><button class="primary">Buscar fuentes</button></div></form>
+<section id="search-panel"><form id="search"><label for="query">Buscar en el proyecto</label><div class="row"><input id="query" type="search" maxlength="1000" required placeholder="Término, programa o COPYBOOK"><button class="primary">Buscar fuentes</button></div><label id="mode" hidden>Tipo de búsqueda <select id="strategy"><option value="fts5">Por términos</option><option value="semantic">Semántica</option><option value="hybrid">Híbrida</option></select></label></form>
 <details id="history" hidden><summary>Búsquedas de esta sesión</summary><div id="recent"></div></details><div id="results"></div></section>
 <section id="docs-panel" hidden><form id="upload" hidden><label for="file">Indexar un documento</label><div class="row"><input id="file" type="file" required><button class="primary">Indexar</button></div><small>Hasta 8 MiB por archivo. Repetir el nombre actualiza su revisión.</small></form>
 <ul id="documents"></ul><div class="pager"><button id="previous">Anterior</button><span id="page"></span><button id="next">Siguiente</button></div></section>

@@ -1,7 +1,15 @@
-"""Read-only operations shared by CLI and the local MCP server."""
+"""Read-only operations shared by the local client interfaces."""
 
 from .knowledge import COLUMNS, JOIN, Knowledge
-from .workspace import NotFound
+from .workspace import InputError, NotFound
+
+
+def retrieve(engine, query, limit, document_id, strategy, vectors=None):
+    if strategy == "fts5":
+        return engine.search(query, limit, document_id)
+    if strategy in {"semantic", "hybrid"} and vectors is not None:
+        return vectors.search(query, limit, document_id=document_id, hybrid=strategy == "hybrid")
+    raise InputError("search strategy unavailable for this server")
 
 
 def document(engine: Knowledge, document_id: str):

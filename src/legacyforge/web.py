@@ -22,6 +22,7 @@ from .workspace import MAX_FILE, InputError, NotFound
 
 
 class Search(Model):
+    strategy: Literal["fts5", "semantic", "hybrid"] = "fts5"
     query: Annotated[str, Field(min_length=1, max_length=1000)]
     limit: Annotated[int, Field(ge=1, le=50)] = 5
     document_id: Digest | None = None
@@ -63,7 +64,9 @@ class BodyLimit:
         await self.app(scope, bounded, send)
 
 
-def create_app(engine: Knowledge, write_token: str, read_token: str = "") -> FastAPI:
+def create_app(
+    engine: Knowledge, write_token: str, read_token: str = "", *, vectors=None
+) -> FastAPI:
     for token in [write_token] + ([read_token] if read_token else []):
         if not (
             32 <= len(token) <= 256
@@ -131,7 +134,11 @@ def create_app(engine: Knowledge, write_token: str, read_token: str = "") -> Fas
 
     @app.get("/api/v1/project")
     def project(access: Annotated[str, Depends(role)]):
-        return {**client.context(engine), "access": access}
+        return {
+            **client.context(engine),
+            "access": access,
+            "strategies": ["fts5", "semantic", "hybrid"] if vectors is not None else ["fts5"],
+        }
 
     @app.get("/api/v1/documents", dependencies=[Depends(role)])
     def listing(
@@ -175,7 +182,9 @@ def create_app(engine: Knowledge, write_token: str, read_token: str = "") -> Fas
 
     @app.post("/api/v1/search", dependencies=[Depends(role)])
     def search(body: Search) -> list[Hit]:
-        return engine.search(body.query, body.limit, body.document_id)
+        return client.retrieve(
+            engine, body.query, body.limit, body.document_id, body.strategy, vectors
+        )
 
     @app.get("/api/v1/documents/{document_id}/chunks/{chunk_id}", dependencies=[Depends(role)])
     def excerpt(document_id: Digest, chunk_id: Digest) -> Hit:
@@ -184,10 +193,21 @@ def create_app(engine: Knowledge, write_token: str, read_token: str = "") -> Fas
     return app
 
 
-def serve(engine, port, container=False):
+def serve(engine, port, container=False, model=None):
     import uvicorn
 
-    app = create_app(engine, setting("LEGACYFORGE_API_TOKEN"), setting("LEGACYFORGE_READ_TOKEN"))
+    if container and not any(
+        marker.is_file() for marker in (Path("/.dockerenv"), Path("/run/.containerenv"))
+    ):
+        raise InputError("--container requires a container runtime")
+    vectors = None
+    if model is not None:
+        from .vectors import Encoder, Vectors
+
+        vectors = Vectors(engine, Encoder(model))
+    app = create_app(
+        engine, setting("LEGACYFORGE_API_TOKEN"), setting("LEGACYFORGE_READ_TOKEN"), vectors=vectors
+    )
     uvicorn.run(
         app,
         host="0.0.0.0" if container else "127.0.0.1",

@@ -60,6 +60,7 @@ async function refresh() {
   project = await api("project");
   el("counts").textContent = project.documents + " documentos · " + project.chunks + " fragmentos";
   el("project").textContent = project.project;
+  el("mode").hidden = project.strategies.length < 2;
   el("upload").hidden = project.access !== "write";
 }
 
@@ -77,7 +78,8 @@ function detail(title, meta, text, doc = null) {
 async function search() {
   const query = el("query").value.trim();
   if (!query) return;
-  const hits = await api("search", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({query})});
+  const strategy = el("strategy").value;
+  const hits = await api("search", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({query,strategy})});
   el("results").replaceChildren();
   for (const hit of hits) {
     const ref = hit.reference, doc = ref.document, card = document.createElement("article");
@@ -89,9 +91,10 @@ async function search() {
     card.append(node("strong",doc.path), node("p",hit.text), cite);
     el("results").append(card);
   }
-  recent = [query, ...recent.filter(q => q !== query)].slice(0,8);
-  el("recent").replaceChildren(...recent.map(q => {
-    const button = node("button",q); button.onclick = action(async () => { el("query").value = q; await search(); }); return button;
+  recent = [{query,strategy}, ...recent.filter(q => q.query !== query || q.strategy !== strategy)].slice(0,8);
+  el("recent").replaceChildren(...recent.map(entry => {
+    const button = node("button",entry.strategy === "fts5" ? entry.query : entry.query + " · " + entry.strategy);
+    button.onclick = action(async () => { el("query").value = entry.query; el("strategy").value = entry.strategy; await search(); }); return button;
   }));
   el("history").hidden = false; status(hits.length ? hits.length + " fragmentos recuperados." : "Sin resultados.");
 }

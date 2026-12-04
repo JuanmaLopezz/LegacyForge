@@ -54,14 +54,7 @@ def build_server(engine: Knowledge, vectors=None):
 
         def search():
             selected = safe_id(document_id) if document_id is not None else None
-            if strategy == "fts5":
-                hits = engine.search(query, limit, selected)
-            elif strategy in {"semantic", "hybrid"} and vectors is not None:
-                hits = vectors.search(
-                    query, limit, document_id=selected, hybrid=strategy == "hybrid"
-                )
-            else:
-                raise InputError("search strategy unavailable for this server")
+            hits = client.retrieve(engine, query, limit, selected, strategy, vectors)
             return [h.model_dump() for h in hits]
 
         return read(search)
