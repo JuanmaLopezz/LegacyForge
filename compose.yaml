@@ -1,0 +1,54 @@
+services:
+  api:
+    build: .
+    environment:
+      LEGACYFORGE_API_TOKEN_FILE: /run/secrets/api_writer
+      LEGACYFORGE_READ_TOKEN_FILE: /run/secrets/api_reader
+    secrets: [api_writer, api_reader]
+    volumes:
+      - catalog:/data
+    networks: [local]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8765/health', timeout=2).close()"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  gateway:
+    image: nginxinc/nginx-unprivileged:stable-alpine@sha256:f5116ed4606f3eb015dd4a8e28cb9b351476dc0ad4bc6e9f93b19cec130cdf03
+    entrypoint: ["nginx", "-g", "daemon off;"]
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${LEGACYFORGE_PORT:-8765}:8080"
+    volumes:
+      - ./deploy/local.conf:/etc/nginx/conf.d/default.conf:ro
+    networks: [ingress, local]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/health"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+networks:
+  ingress:
+  local:
+    internal: true
+
+volumes:
+  catalog:
+
+secrets:
+  api_writer:
+    file: ${LEGACYFORGE_SECRETS_DIR:-./.legacyforge/secrets}/api_writer
+  api_reader:
+    file: ${LEGACYFORGE_SECRETS_DIR:-./.legacyforge/secrets}/api_reader
