@@ -1,0 +1,118 @@
+{
+  "id": "LegacyForgeSearch01",
+  "name": "LegacyForge · Buscar conocimiento",
+  "active": false,
+  "nodes": [
+    {
+      "id": "4c4408d9-84ee-488a-a684-0d21a7824484",
+      "name": "Consulta local",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "50c33d29-7d01-45e8-b1ef-703c80e6a10c",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "legacyforge-search",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "LegacyForgeHook01",
+          "name": "LegacyForge webhook"
+        }
+      }
+    },
+    {
+      "id": "fd32df6c-e327-4bb5-b107-41718eb59d54",
+      "name": "Buscar en el índice",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://api:8765/api/v1/search",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.body }}",
+        "options": {
+          "timeout": 10000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "LegacyForgeRead01",
+          "name": "LegacyForge API reader"
+        }
+      }
+    },
+    {
+      "id": "9b5b54dd-20dd-4f82-bafd-5c43941ae668",
+      "name": "Devolver evidencia",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json.statusCode === 200 ? { hits: $json.body } : { detail: 'Consulta rechazada por LegacyForge' } }}",
+        "options": {
+          "responseCode": "={{ $json.statusCode }}"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Consulta local": {
+      "main": [
+        [
+          {
+            "node": "Buscar en el índice",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar en el índice": {
+      "main": [
+        [
+          {
+            "node": "Devolver evidencia",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false
+  }
+}

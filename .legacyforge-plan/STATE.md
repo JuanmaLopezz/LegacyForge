@@ -18,7 +18,7 @@
 | A7 | DONE | [QA](../docs/progress/A7.md) |
 | A8 | DONE | [Empaquetado](../docs/progress/A8.md) |
 | A9 | DONE | [Gate y candidatura](../docs/progress/A9.md) |
-| E1 | EN CURSO | REST y UI verificadas. Compose probado con Docker Desktop 29.4.1: loopback, UID 10001, volumen y cita tras recrear la API. Activo: n8n. |
+| E1 | EN CURSO | REST y UI verificadas. Compose conserva citas tras recrear la API. El webhook de n8n 2.49.9 autentica, devuelve citas y propaga 422. Activo: verificación final de instalación y persistencia. |
 | E2 | BACKLOG | Proveedores LLM y observabilidad avanzada · A3 |
 | E3 | BACKLOG | Siete roles, dialectos, grafo y workflows ampliados · A6 |
 | E4 | BACKLOG | Distribución pública, plugin, PyPI y adopción · A9 + autorización |
