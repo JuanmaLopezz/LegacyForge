@@ -7,9 +7,11 @@ from contextlib import closing, contextmanager
 from itertools import islice
 from pathlib import Path
 
+from pydantic import ValidationError
+
 from .contracts import Document, Hit, Location, Reference
 from .readers import SUPPORTED, chunks
-from .workspace import InputError, Workspace, digest
+from .workspace import MAX_FILE, InputError, NotFound, Workspace, digest
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS content (
@@ -25,6 +27,9 @@ CREATE TABLE IF NOT EXISTS chunks (
 );
 CREATE INDEX IF NOT EXISTS chunk_content ON chunks(key,position);
 CREATE INDEX IF NOT EXISTS document_content ON documents(key);
+CREATE TABLE IF NOT EXISTS uploads (
+    document_id TEXT PRIMARY KEY REFERENCES documents(id), source BLOB NOT NULL
+);
 CREATE TABLE IF NOT EXISTS vector_state (
     singleton INTEGER PRIMARY KEY CHECK(singleton=1), generation INTEGER NOT NULL,
     synced INTEGER NOT NULL, model TEXT
@@ -97,10 +102,37 @@ class Knowledge:
         return Hit(reference=ref, text=row["text"], score=score, strategy=strategy)
 
     def ingest(self, name: str, encoding="utf-8-sig") -> Document:
+        return self._index(name, self.workspace.read(name), encoding, upload=False)
+
+    def upload(self, filename: str, data: bytes, encoding="utf-8-sig") -> Document:
+        try:
+            parts = self.workspace.source_parts(filename)
+        except ValidationError:
+            raise InputError("invalid document name") from None
+        if len(parts) != 1 or len(filename.encode()) > 255:
+            raise InputError("expected a single document name")
+        if len(data) > MAX_FILE:
+            raise InputError("file exceeds input limit")
+        # Virtual project-relative name; never a destination on the host filesystem.
+        return self._index(".uploads/" + filename, data, encoding, upload=True)
+
+    def source_bytes(self, doc: Document) -> bytes:
+        if doc.project != self.workspace.project:
+            raise InputError("document outside project")
+        if not doc.path.startswith(".uploads/"):
+            return self.workspace.read(doc.path)
+        with self.connect() as db:
+            row = db.execute(
+                "SELECT source FROM uploads WHERE document_id=?", (doc.document_id,)
+            ).fetchone()
+            if row is None:
+                raise InputError("upload unavailable")
+            return row[0]
+
+    def _index(self, name: str, data: bytes, encoding: str, *, upload: bool) -> Document:
         kind = Path(name).suffix.lower()
         if kind not in SUPPORTED:
             raise InputError("unsupported document format")
-        data = self.workspace.read(name)
         sha = digest(data)
         key = digest(json.dumps([sha, kind, encoding, "chunk-v1"]).encode())
         doc_id = digest(json.dumps([self.workspace.project, name]).encode())
@@ -137,6 +169,8 @@ class Knowledge:
                 updated=CURRENT_TIMESTAMP WHERE documents.key IS NOT excluded.key""",
                 (doc_id, name, key),
             )
+            if upload:
+                db.execute("INSERT OR REPLACE INTO uploads VALUES(?,?)", (doc_id, data))
             self._prune(db)
             row = db.execute("SELECT " + COLUMNS + JOIN + " WHERE d.id=?", (doc_id,)).fetchone()
             return self._document(row)
@@ -153,7 +187,8 @@ class Knowledge:
                 "UPDATE documents SET key=NULL WHERE id=? AND key IS NOT NULL", (document_id,)
             )
             if not cursor.rowcount:
-                raise InputError("unknown document")
+                raise NotFound("unknown document")
+            db.execute("DELETE FROM uploads WHERE document_id=?", (document_id,))
             self._prune(db)
 
     def documents(self, limit=50, offset=0):
@@ -171,7 +206,7 @@ class Knowledge:
                 "SELECT " + HITS + CHUNKS + " WHERE d.id=? AND k.id=?", (document_id, chunk_id)
             ).fetchone()
             if not row:
-                raise InputError("unknown or superseded reference")
+                raise NotFound("unknown or superseded reference")
             return self._hit(row, "lookup", 1.0)
 
     def search(self, query: str, limit=5, document_id: str | None = None, *, max_bytes=16000):

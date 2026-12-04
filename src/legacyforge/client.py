@@ -1,14 +1,14 @@
 """Read-only operations shared by CLI and the local MCP server."""
 
 from .knowledge import COLUMNS, JOIN, Knowledge
-from .workspace import InputError
+from .workspace import NotFound
 
 
 def document(engine: Knowledge, document_id: str):
     with engine.connect() as db:
         row = db.execute("SELECT " + COLUMNS + JOIN + " WHERE d.id=?", (document_id,)).fetchone()
         if row is None:
-            raise InputError("unknown document")
+            raise NotFound("unknown document")
         return engine._document(row)
 
 

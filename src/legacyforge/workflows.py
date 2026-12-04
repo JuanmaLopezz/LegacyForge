@@ -88,7 +88,7 @@ def workflow(engine, ticket, symbol, query):
     hits = engine.search(query, 3)
     for h in hits:
         doc = h.reference.document
-        if digest(engine.workspace.read(doc.path)) != doc.sha256:
+        if digest(engine.source_bytes(doc)) != doc.sha256:
             raise InputError("knowledge source changed; reindex before creating a ticket")
         if engine.chunk(doc.document_id, h.reference.chunk_id).reference != h.reference:
             raise InputError("citation changed; retry")

@@ -23,6 +23,11 @@ def parser():
     for name in ("init", "doctor", "status"):
         cmds.add_parser(name)
     cmds.add_parser("mcp").add_argument("--model", type=Path, help="trusted local encoder")
+    serve = cmds.add_parser("serve", help="start the optional local web interface")
+    serve.add_argument("--port", type=int, default=8765)
+    serve.add_argument(
+        "--container", action="store_true", help="listen on the isolated container network"
+    )
     index = cmds.add_parser("index")
     index.add_argument("paths", nargs="+", help="explicit project-relative source paths")
     index.add_argument("--encoding", default="utf-8-sig")
@@ -51,6 +56,14 @@ def parser():
 
 
 def run(args, engine):
+    if args.command == "serve":
+        if not 1 <= args.port <= 65535:
+            raise InputError("port must be between 1 and 65535")
+        try:
+            from .web import serve
+        except ModuleNotFoundError as exc:
+            raise InputError("install legacyforge[web] to run the local API") from exc
+        return serve(engine, args.port, args.container)
     if args.command == "kit":
         from .kit import create_kit
 

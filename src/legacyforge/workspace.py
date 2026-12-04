@@ -17,6 +17,10 @@ class InputError(ValueError):
     """Invalid or unavailable project input."""
 
 
+class NotFound(InputError):
+    """The requested document or citation is absent from this project."""
+
+
 def digest(data: bytes) -> str:
     return sha256(data).hexdigest()
 
@@ -52,7 +56,8 @@ class Workspace:
     def state_file(self, name: str) -> Path:
         return checked(self.root, (*self.state.relative_to(self.root).parts, name))
 
-    def source(self, name: str) -> Path:
+    @staticmethod
+    def source_parts(name: str) -> tuple[str, ...]:
         name = TypeAdapter(RelativePath).validate_python(name)
         parts = tuple(name.split("/"))
         for part in parts:
@@ -64,7 +69,10 @@ class Workspace:
                 or any(word in lower for word in ("credential", "secret", "private_key"))
             ):
                 raise InputError("excluded source path")
-        return checked(self.root, parts)
+        return parts
+
+    def source(self, name: str) -> Path:
+        return checked(self.root, self.source_parts(name))
 
     def read(self, name: str) -> bytes:
         path = self.source(name)

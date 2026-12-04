@@ -18,7 +18,7 @@
 | A7 | DONE | [QA](../docs/progress/A7.md) |
 | A8 | DONE | [Empaquetado](../docs/progress/A8.md) |
 | A9 | DONE | [Gate y candidatura](../docs/progress/A9.md) |
-| E1 | BACKLOG | API REST, UI, Docker y n8n · A3/A4 |
+| E1 | EN CURSO | REST validada: 14 pruebas de API, catálogo y workflow. Activa: UI. Pendientes: Docker y n8n. |
 | E2 | BACKLOG | Proveedores LLM y observabilidad avanzada · A3 |
 | E3 | BACKLOG | Siete roles, dialectos, grafo y workflows ampliados · A6 |
 | E4 | BACKLOG | Distribución pública, plugin, PyPI y adopción · A9 + autorización |
