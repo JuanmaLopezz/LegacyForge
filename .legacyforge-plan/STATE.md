@@ -1,28 +1,26 @@
-# Estado operativo — sobrescribir de forma compacta al cerrar cada tarea
+# Estado operativo · 4 de diciembre de 2026
 
-- Estado: EN CURSO. Registros ejecutados en docs/progress/.
-- Rama: feature/legacyforge. Base: ef9e3f6929a9a0aac47ee5836cb5040e715f3c76.
-- Tarea activa: A9.
-- Aprobación publicación/licencia: NO CONCEDIDA.
-- Decisiones vigentes: D0 nombre LegacyForge provisional; D1 agencia como repo principal; D2 motor RAG único, SQLite + ChromaDB como punto de partida; D3 MVP local-first, MCP de recuperación sin segunda llamada LLM. Confirmar mediante auditoría.
-- Bloqueos actuales: derechos de redistribución sin confirmar; sin entorno de compilación IBM i.
-- Evidencia: docs/IMPLEMENTATION_STATUS.md.
+- MVP técnico A0–A9 validado localmente. Último gate: [A9](../docs/progress/A9.md).
+- Rama `feature/legacyforge`, base `ef9e3f6929a9a0aac47ee5836cb5040e715f3c76`. Nombre LegacyForge provisional.
+- Motor único SQLite/FTS5 con extra Chroma/ONNX. CLI y MCP stdio comparten recuperación local. Sin credenciales LLM para el recorrido probado.
+- Distribución y cambios de licencia/visibilidad pendientes de autorización. Chroma tiene cuatro avisos abiertos. IBM i y CI remota sin ejecutar. Elegibilidad de candidatura sin verificar.
+- 28 pruebas aprobadas con pesos locales y prueba adicional desde wheel en entorno vacío. [Índice de evidencia](../docs/IMPLEMENTATION_STATUS.md).
 
-| Tarea | Estado | Evidencia breve / enlace relativo |
+| Tarea | Estado | Evidencia o dependencia |
 |---|---|---|
-| A0 | DONE | docs/progress/A0.md |
-| A1 | DONE | docs/progress/A1.md |
-| A2 | DONE | docs/progress/A2.md |
-| A3 | DONE | docs/progress/A3.md |
-| A4 | DONE | docs/progress/A4.md |
-| A5 | DONE | docs/progress/A5.md |
-| A6 | DONE | docs/progress/A6.md |
-| A7 | DONE | docs/progress/A7.md |
-| A8 | DONE | docs/progress/A8.md |
-| A9 | TODO | — |
-| E1 | BACKLOG | — |
-| E2 | BACKLOG | — |
-| E3 | BACKLOG | — |
-| E4 | BACKLOG | — |
+| A0 | DONE | [Auditoría](../docs/progress/A0.md) |
+| A1 | DONE | [Contratos](../docs/progress/A1.md) |
+| A2 | DONE | [IBM i y perfiles](../docs/progress/A2.md) |
+| A3 | DONE | [Motor local](../docs/progress/A3.md) |
+| A4 | DONE | [CLI y MCP](../docs/progress/A4.md) |
+| A5 | DONE | [Análisis](../docs/progress/A5.md) |
+| A6 | DONE | [Workflow](../docs/progress/A6.md) |
+| A7 | DONE | [QA](../docs/progress/A7.md) |
+| A8 | DONE | [Empaquetado](../docs/progress/A8.md) |
+| A9 | DONE | [Gate y candidatura](../docs/progress/A9.md) |
+| E1 | BACKLOG | API REST, UI, Docker y n8n · A3/A4 |
+| E2 | BACKLOG | Proveedores LLM y observabilidad avanzada · A3 |
+| E3 | BACKLOG | Siete roles, dialectos, grafo y workflows ampliados · A6 |
+| E4 | BACKLOG | Distribución pública, plugin, PyPI y adopción · A9 + autorización |
 
-Mantener este fichero breve (~1 página; solo estado vigente). Los detalles van en `docs/IMPLEMENTATION_STATUS.md` como índice compacto y en registros por tarea (`docs/progress/Ax.md`). No pegar outputs extensos, secretos ni historial completo. Si se reabre una tarea, sustituir el estado y enlazar la nueva evidencia.
+Los requisitos detallados siguen en [ROUTER](ROUTER.md) y sus módulos. Próximas decisiones humanas en [la revisión de release](../docs/RELEASE.md).

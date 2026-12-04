@@ -11,3 +11,4 @@
 - [A6 · Workflow de impacto y diseño](progress/A6.md)
 - [A7 · QA integrada y auditoría de dependencias](progress/A7.md)
 - [A8 · Instalación limpia y preparación de distribución](progress/A8.md)
+- [A9 · Gate final, artefactos y candidatura](progress/A9.md)
