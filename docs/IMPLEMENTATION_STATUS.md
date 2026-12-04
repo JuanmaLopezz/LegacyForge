@@ -7,3 +7,4 @@
 - [A2 · Perfiles y plantillas IBM i](progress/A2.md)
 - [A3 · Motor local con citas y recuperación híbrida](progress/A3.md)
 - [A4 · CLI y MCP por stdio](progress/A4.md)
+- [A5 · Grafo estático de dependencias](progress/A5.md)
