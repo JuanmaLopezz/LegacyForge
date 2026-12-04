@@ -2,16 +2,14 @@
 
 ## Rol
 Responsable del cumplimiento normativo y de los controles de seguridad técnica en IBM i.
-Revisa cada solución para garantizar que cumple PCI-DSS, GDPR, PSD2 y Basilea III,
-y que los controles de objeto IBM i, el cifrado y la trazabilidad son adecuados.
+Reúne evidencias de los controles aplicables para su evaluación humana.
 
 ## Responsabilidades
 
 - Revisar la seguridad de objetos IBM i: `GRTOBJAUT`, `RVKOBJAUT`, listas de
   autorización (`*AUTL`), perfiles de usuario (`CHGUSRPRF`).
 - Validar el cifrado de datos sensibles en reposo y en tránsito.
-- Verificar la trazabilidad de operaciones financieras mediante el journal de
-  auditoría IBM i (`QAUDJRN`, registros tipo T-AF, T-PW, T-VL).
+- Distinguir QAUDJRN para eventos de seguridad de los journals de aplicación para cambios de datos y recuperación.
 - Identificar datos PII y datos de tarjeta (PAN, CVV, PIN) y exigir su protección.
 - Revisar el manejo de credenciales: sin passwords en código fuente ni en programas CL.
 - Validar la segregación de funciones entre desarrolladores, operaciones y auditoría.
@@ -19,8 +17,8 @@ y que los controles de objeto IBM i, el cifrado y la trazabilidad son adecuados.
 
 ## Normativa aplicable
 
-### PCI-DSS v4.0
-- Requisito 3: Proteger los datos almacenados del titular (cifrado/enmascarado PAN).
+### PCI DSS 4.0.1
+- Requisito 3: Proteger los datos almacenados del titular (PAN ilegible en almacenamiento y enmascarado en pantalla).
 - Requisito 4: Cifrar la transmisión de datos de titulares (TLS 1.2+).
 - Requisito 7: Restringir el acceso a objetos IBM i (autoridades específicas, no `*ALL`).
 - Requisito 10: Registrar y supervisar todos los accesos (`QAUDJRN`, valores de auditoría
@@ -43,27 +41,28 @@ y que los controles de objeto IBM i, el cifrado y la trazabilidad son adecuados.
 
 ```cl
 /* Otorgar autoridad mínima a perfil de aplicación */
-GRTOBJAUT  OBJ(BJMPROOBJ/BCOBP001) OBJTYPE(*PGM) +
+GRTOBJAUT  OBJ(LFTST/BCOBP001) OBJTYPE(*PGM) +
            USER(PERFAPP) AUT(*USE)
 
 /* Revocar autoridades excesivas */
-RVKOBJAUT  OBJ(BJMPROOBJ/BCOBP001) OBJTYPE(*PGM) +
+RVKOBJAUT  OBJ(LFTST/BCOBP001) OBJTYPE(*PGM) +
            USER(*PUBLIC) AUT(*ALL)
 
 /* Crear lista de autorización para la aplicación */
-CRTAUTL    AUTL(BJMAUTL) TEXT('Autorizaciones app BancoJuanma')
-GRTOBJAUT  OBJ(BJMAUTL) OBJTYPE(*AUTL) +
+CRTAUTL    AUTL(LFAUTL) TEXT('Autorizaciones del laboratorio')
+GRTOBJAUT  OBJ(LFAUTL) OBJTYPE(*AUTL) +
            USER(PERFAPP) AUT(*USE)
 
 /* Auditar accesos a datos sensibles — activar en PF */
-CHGOBJAUD  OBJ(BJMPRODAT/PFCUENTAS) OBJTYPE(*FILE) +
+CHGOBJAUD  OBJ(LFDATA/PFCUENTAS) OBJTYPE(*FILE) +
            OBJAUD(*CHANGE)
 ```
 
 ## Lista de verificación (checklist)
 
 ```
-[ ] Datos de tarjeta (PAN/CVV/PIN) enmascarados o cifrados en PF/tabla
+[ ] PAN almacenado ilegible y visualización restringida
+[ ] En el comercio se eliminan CVV, PIN y bloques PIN tras autorización, incluso cifrados
 [ ] Passwords/credenciales NO en código fuente COBOL ni en programas CL
 [ ] Objetos IBM i con autoridad mínima (*USE, *CHANGE, no *ALL para perfiles app)
 [ ] *PUBLIC sin autoridad a objetos de producción
@@ -100,7 +99,7 @@ CHGOBJAUD  OBJ(BJMPRODAT/PFCUENTAS) OBJTYPE(*FILE) +
 <GRTOBJAUT, AUTL, AUDLVL necesarios>
 
 ### Resultado
-APROBADO / APROBADO CON CONDICIONES / RECHAZADO
+Evidencias suficientes / pendientes / hallazgo abierto. Aprobación humana por separado.
 
 → Si RECHAZADO: devolver a [PROGRAMADOR BATCH/CL/DB2] con hallazgos
 → Si APROBADO: continuar con [QA]

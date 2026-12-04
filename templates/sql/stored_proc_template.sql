@@ -28,7 +28,7 @@ CREATE OR REPLACE PROCEDURE ESQUEMA.SPXXXXXXXX
 )
 LANGUAGE SQL
 SPECIFIC ESQUEMA.SPXXXXXXXX
-DETERMINISTIC
+NOT DETERMINISTIC
 READS SQL DATA
 CALLED ON NULL INPUT
 COMMIT ON RETURN NO
@@ -47,17 +47,17 @@ BEGIN
     ------------------------------------------------------------------
     -- HANDLER DE EXCEPCIONES
     ------------------------------------------------------------------
-    DECLARE CONTINUE HANDLER FOR SQLEXCEPTION
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
     BEGIN
         GET DIAGNOSTICS EXCEPTION 1
             V_SQLCODE  = DB2_RETURNED_SQLCODE,
             V_SQLSTATE = RETURNED_SQLSTATE,
             V_MSG_ERROR = MESSAGE_TEXT;
         SET P_SQLCODE  = V_SQLCODE;
-        SET P_MENSAJE  = 'SQL ERROR: ' CONCAT V_MSG_ERROR;
+        SET P_MENSAJE  = 'SQLSTATE ' CONCAT V_SQLSTATE;
     END;
 
-    DECLARE CONTINUE HANDLER FOR NOT FOUND
+    DECLARE EXIT HANDLER FOR NOT FOUND
     BEGIN
         SET P_SQLCODE = 100;
         SET P_MENSAJE = 'REGISTRO NO ENCONTRADO';
@@ -79,8 +79,7 @@ BEGIN
             V_ESTADO
     FROM    ESQUEMA.CUENTAS
     WHERE   COD_ENTIDAD = P_ENTIDAD
-    AND     NUM_CUENTA  = P_CUENTA
-    WITH UR;                           -- Uncommitted Read para lecturas
+    AND     NUM_CUENTA  = P_CUENTA;
 
     IF V_ESTADO <> 'A' THEN
         SET P_SQLCODE = -1;
@@ -94,8 +93,4 @@ BEGIN
 
 END@
 
---*-----------------------------------------------------------------*
---* GRANT DE EJECUCION                                              *
---*-----------------------------------------------------------------*
-GRANT EXECUTE ON SPECIFIC PROCEDURE ESQUEMA.SPXXXXXXXX
-    TO ROLE ROL_APLICACION@
+-- Revisar autoridad de ejecución en el esquema de prueba.

@@ -162,7 +162,7 @@ Uso en SQL:
 | +100 | NOT FOUND | Fin de cursor o registro no existe |
 | -180 | Fecha inválida | Error de datos entrada |
 | -803 | Clave duplicada | Error de negocio |
-| -904 | Recurso no disponible | Retry o ABEND controlado |
+| -904 | Recurso no disponible | Retry o error controlado |
 | -911 | Deadlock/timeout | Rollback y retry (máx 3 intentos) |
 | -922 | Error de autorización | Escalar a [SEGURIDAD] / DBA IBM i |
 

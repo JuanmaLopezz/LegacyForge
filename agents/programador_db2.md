@@ -46,7 +46,7 @@ físicos (PF) en IBM i.
                DECLARE CUR-NOMBRE CURSOR FOR
                SELECT COL1,
                       COL2
-               FROM   BJMPRO/CUENTAS
+               FROM   LFTST/CUENTAS
                WHERE  COD_ENTIDAD = :WS-ENTIDAD
                FOR FETCH ONLY
            END-EXEC.
@@ -74,7 +74,7 @@ físicos (PF) en IBM i.
 ## Reglas SQL DB2 for i
 
 - SQL embebido estático (`PREPARE`/`EXECUTE` solo con justificación expresa).
-- Calificar tablas con nombre de biblioteca: `BJMPRO/CUENTAS` o esquema SQL.
+- Calificar tablas con nombre de biblioteca: `LFTST/CUENTAS` o esquema SQL.
 - Cursores `WITH HOLD` en batch para soporte de commit parcial.
 - Columnas nulas manejadas con indicadores de nulo (`WS-IND-NULL`).
 - Nunca usar `SELECT *` en código de producción.

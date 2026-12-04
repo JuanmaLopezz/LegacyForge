@@ -37,9 +37,9 @@ Incluir el contexto de negocio que justifica el desarrollo.
 | ESQXXX | TABLA1 | SELECT / INSERT / UPDATE / DELETE | |
 
 ### Ficheros
-| DD Name | Dataset | Organización | LRECL | Operación |
+| Nombre lógico | Biblioteca/objeto | Tipo | Longitud | Operación |
 |---------|---------|--------------|-------|-----------|
-| INFILE | HLQ.ENV.SIS.FICHERO | SEQ | 100 | READ |
+| INFILE | LFTST/LFENT | SEQ | 100 | READ |
 
 ### Programas relacionados
 | Programa | Tipo | Relación |
@@ -115,8 +115,8 @@ INICIO
 |-----------|-----------|-----------|--------|---------|
 | 0 | — | Proceso OK | Continuar | |
 | 4 | +100 | Sin registros | Warning | RGS NO ENCONTRADOS |
-| 8 | — | Error fichero | ABEND | ERROR FS=xx |
-| 12 | -xxx | Error SQL grave | ABEND | SQL ERROR: xxx |
+| 8 | — | Error fichero | Error controlado | ERROR FS=xx |
+| 12 | -xxx | Error SQL grave | Error controlado | SQL ERROR: xxx |
 
 ---
 
@@ -132,7 +132,7 @@ INICIO
 ## 9. Consideraciones de seguridad
 
 - Datos sensibles tratados: [PAN / PII / ninguno]
-- Perfiles RACF requeridos: [lista]
+- Perfiles IBM i requeridos: [lista]
 - Trazabilidad requerida: [sí/no — descripción]
 
 ---

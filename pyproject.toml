@@ -1,0 +1,69 @@
+[build-system]
+requires = ["hatchling>=1.26,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "legacyforge"
+version = "0.4.1"
+description = "Local evidence retrieval and static impact analysis for IBM i projects"
+requires-python = ">=3.11"
+readme = "docs/PYPI.md"
+keywords = ["ibm-i", "cobol", "copybook", "mcp", "static-analysis"]
+classifiers = [
+    "Environment :: Console",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Software Development :: Libraries",
+]
+dependencies = [
+    "defusedxml>=0.7,<1",
+    "httpx>=0.27,<1",
+    "mcp>=1.12,<2",
+    "openpyxl>=3.1,<4",
+    "pydantic>=2.10,<3",
+    "pypdf>=6,<8",
+]
+
+[project.scripts]
+legacyforge = "legacyforge.cli:main"
+
+[project.urls]
+Repository = "https://github.com/JuanmaLopezz/agency-agents-cobol"
+
+[project.optional-dependencies]
+semantic = [
+    "chromadb>=1.1,<2",
+    "numpy>=1.26,<3",
+    "onnxruntime>=1.20,<2",
+    "tokenizers>=0.21,<1",
+]
+web = [
+    "fastapi>=0.121,<1",
+    "uvicorn>=0.34,<1",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.3,<10", "ruff>=0.9,<1"]
+
+[tool.hatch.build.targets.wheel]
+only-include = ["src/legacyforge", "agents", ".claude/agents", "templates", "standards", "examples/demo"]
+
+[tool.hatch.build.targets.wheel.sources]
+"src" = ""
+"agents" = "legacyforge/kit/agents"
+".claude/agents" = "legacyforge/kit/.claude/agents"
+"templates" = "legacyforge/kit/templates"
+"standards" = "legacyforge/kit/standards"
+"examples/demo" = "legacyforge/kit/examples/demo"
+
+[tool.hatch.build.targets.wheel.force-include]
+"config/project_config.yaml" = "legacyforge/kit/config/project_config.yaml"
+"AGENTS.md" = "legacyforge/kit/AGENTS.md"
+"CLAUDE.md" = "legacyforge/kit/CLAUDE.md"
+
+[tool.hatch.build.targets.sdist]
+only-include = ["src", "agents", ".claude/agents", "templates", "standards", "config/project_config.yaml", "examples/demo", "AGENTS.md", "CLAUDE.md", "pyproject.toml", "README.md", "README.es.md", "docs/PYPI.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SECURITY.md", "CHANGELOG.md", "tests", "scripts", "benchmarks", "uv.lock", "Dockerfile", ".dockerignore", "compose.yaml", "deploy", "docs/WEB.md", "docs/KNOWLEDGE.md", "docs/SECURITY_REVIEW.md", "docs/progress/E1.md", "docs/progress/E2.md", "docs/progress/E3.md"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100

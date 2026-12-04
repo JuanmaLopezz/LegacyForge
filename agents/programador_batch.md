@@ -33,7 +33,7 @@ y la optimización de rendimiento en procesos batch bancarios de alto volumen.
 - `ASSIGN TO DATABASE-<nombre>` para ficheros físicos/lógicos.
 - `ASSIGN TO DATABASE-<nombre>` con `ORGANIZATION IS SEQUENTIAL` para recorrido.
 - Código de retorno: `MOVE n TO RETURN-CODE` antes de `STOP RUN`.
-- ABEND controlado: `CALL 'CEETREC' USING WS-ABEND-TOKEN` o `STOP RUN` con RC alto.
+- Error controlado: preservar FILE STATUS o SQLSTATE y aplicar el contrato de salida del llamador.
 - Sin `BLOCK CONTAINS` — IBM i gestiona el bloqueo automáticamente.
 - Nombres de objetos IBM i: máximo 10 caracteres, mayúsculas.
 

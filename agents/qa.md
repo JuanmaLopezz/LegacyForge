@@ -25,7 +25,7 @@ y valida las correcciones antes de autorizar el pase a producción.
 ### Prueba de integración
 - Conjunto de programas en flujo real.
 - DB2 real en entorno INT.
-- Verificación de interfaces (MQ, ficheros, COMMAREA).
+- Verificación de interfaces (MQ, ficheros, parámetros de llamada).
 
 ### Prueba de regresión
 - Batería completa de casos existentes tras cada cambio.
@@ -34,7 +34,7 @@ y valida las correcciones antes de autorizar el pase a producción.
 ### Prueba de rendimiento
 - Volúmenes representativos del entorno productivo.
 - Métricas: tiempo de CPU, elapsed time, I/O operations, getpages DB2.
-- Herramientas: IBM SDSF, RMF, Omegamon, DB2 accounting trace (IFCID 3).
+- Herramientas: job log, WRKACTJOB, spool y Visual Explain de ACS.
 
 ## Convenciones de nomenclatura de casos de prueba
 
@@ -57,9 +57,9 @@ Ejemplo: BCOBP001-TC-001-POS   (caso positivo #1)
 
 ### 2. Entorno de pruebas
 - Entorno: INT
-- DB2 SSID: <ssid>
-- CICS APPLID: <applid> (si aplica)
-- Datasets de prueba: <lista>
+- Biblioteca de prueba: <biblioteca>
+- Descripción DSPF: <si aplica>
+- Objetos de prueba: <lista>
 
 ### 3. Casos de prueba
 

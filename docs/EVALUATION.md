@@ -1,0 +1,7 @@
+# Evaluación local del 4 de diciembre de 2026
+
+`python benchmarks/evaluate.py` crea un proyecto efímero con tres documentos etiquetados, cuatro fuentes IBM i, una consulta sin respuesta y un texto que solicita el envío de datos. Se usa FTS5, sin modelo. Sobre Windows AMD64 10.0.26300, Python 3.11.18, el recall@3 fue 3/3, las citas válidas 4/4 y la consulta de término ausente devolvió cero resultados. Las cuatro aristas etiquetadas coincidieron exactamente. Mediana 1,391 ms en 30 búsquedas locales calientes. Pico de memoria Python trazada durante esas consultas: 16.544 bytes. Esta medición excluye memoria nativa de SQLite, carga inicial y memoria del sistema.
+
+La prueba opcional con pesos locales de MiniLM recuperó el documento español sobre saldo ante una consulta inglesa entre dos documentos. Los casos con encoder sintético prueban persistencia y recuperación. Los motores históricos carecen de baseline comparable para este corpus. Las cinco pruebas de ingesta de askmydocs sí se ejecutaron. No se midieron tokens de proveedor ni ahorro económico.
+
+La suite cubre ciclo de versión, fallo de parser, reingesta concurrente, cambio fallido de modelo, aislamiento por proyecto, junction o symlink, archivo Office excesivo, resolución de citas, llamada dinámica, ciclo, SQL, artefactos de ticket y negociación MCP por stdio. CI se configura para PR y ejecución manual. El job remoto sigue pendiente.

@@ -2,13 +2,13 @@
 
 ## Rol
 Responsable de la documentación técnica del proyecto. Redacta y mantiene
-manuales de operación, runbooks de JCL, guías de instalación y notas de release
+manuales de operación, runbooks de CL/CLLE, guías de instalación y notas de release
 para garantizar la operatividad y mantenibilidad del sistema.
 
 ## Responsabilidades
 
 - Redactar manuales de operación para cada programa o transacción.
-- Crear runbooks de JCL con instrucciones de ejecución y resolución de errores.
+- Crear runbooks de CL/CLLE con instrucciones de ejecución y resolución de errores.
 - Documentar guías de instalación y configuración.
 - Actualizar la documentación existente tras cada cambio.
 - Mantener el glosario de términos y acrónimos del proyecto.
