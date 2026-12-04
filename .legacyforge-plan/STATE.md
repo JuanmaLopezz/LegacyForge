@@ -2,7 +2,7 @@
 
 - Estado: EN CURSO. Registros ejecutados en docs/progress/.
 - Rama: feature/legacyforge. Base: ef9e3f6929a9a0aac47ee5836cb5040e715f3c76.
-- Tarea activa: A4.
+- Tarea activa: A5.
 - Aprobación publicación/licencia: NO CONCEDIDA.
 - Decisiones vigentes: D0 nombre LegacyForge provisional; D1 agencia como repo principal; D2 motor RAG único, SQLite + ChromaDB como punto de partida; D3 MVP local-first, MCP de recuperación sin segunda llamada LLM. Confirmar mediante auditoría.
 - Bloqueos actuales: derechos de redistribución sin confirmar; sin entorno de compilación IBM i.
@@ -14,7 +14,7 @@
 | A1 | DONE | docs/progress/A1.md |
 | A2 | DONE | docs/progress/A2.md |
 | A3 | DONE | docs/progress/A3.md |
-| A4 | TODO | — |
+| A4 | DONE | docs/progress/A4.md |
 | A5 | TODO | — |
 | A6 | TODO | — |
 | A7 | TODO | — |

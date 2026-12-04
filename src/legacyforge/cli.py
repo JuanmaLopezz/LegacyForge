@@ -1,12 +1,101 @@
-"""Command-line entry point."""
+"""Local document retrieval and impact analysis for IBM i projects."""
 
 import argparse
+import json
+import sqlite3
+import sys
 from importlib.metadata import version
+from pathlib import Path
+
+from pydantic import ValidationError
+
+from .client import context
+from .knowledge import Knowledge
+from .workspace import InputError, Workspace
+
+
+def parser():
+    cli = argparse.ArgumentParser(prog="legacyforge", description=__doc__)
+    cli.add_argument("--version", action="version", version=version("legacyforge"))
+    cli.add_argument("--root", type=Path, default=Path.cwd(), help="authorized project directory")
+    cli.add_argument("--project", default="demo", help="local project identifier")
+    cmds = cli.add_subparsers(dest="command", required=True)
+    for name in ("init", "doctor", "status", "mcp"):
+        cmds.add_parser(name)
+    index = cmds.add_parser("index")
+    index.add_argument("paths", nargs="+", help="explicit project-relative source paths")
+    index.add_argument("--encoding", default="utf-8-sig")
+    search = cmds.add_parser("search")
+    search.add_argument("query")
+    search.add_argument("--limit", type=int, default=5)
+    search.add_argument("--strategy", choices=["fts5", "semantic", "hybrid"], default="fts5")
+    search.add_argument("--model", type=Path)
+    search.add_argument("--document-id")
+    cmds.add_parser("vectors").add_argument("--model", type=Path, required=True)
+    cmds.add_parser("delete").add_argument("document_id")
+    return cli
+
+
+def run(args, engine):
+    if args.command == "doctor":
+        with sqlite3.connect(":memory:") as db:
+            db.execute("CREATE VIRTUAL TABLE probe USING fts5(text)")
+        return {"python": sys.version.split()[0], "sqlite": sqlite3.sqlite_version, "fts5": True}
+    if args.command == "init":
+        with engine.connect(write=True):
+            pass
+        return context(engine)
+    if args.command == "status":
+        return context(engine)
+    if args.command == "index":
+        return [engine.ingest(p, args.encoding).model_dump() for p in args.paths]
+    if args.command == "delete":
+        engine.delete(args.document_id)
+        return {"deleted": args.document_id}
+    if args.command == "mcp":
+        from .mcp_server import build_server
+
+        build_server(engine).run(transport="stdio")
+        return None
+    if args.command == "search" and args.strategy == "fts5":
+        hits = engine.search(args.query, args.limit, args.document_id)
+    else:
+        if not args.model:
+            raise InputError("supply a trusted local --model directory")
+        from .vectors import Encoder, Vectors
+
+        index = Vectors(engine, Encoder(args.model))
+        if args.command == "vectors":
+            return {"indexed_vectors": index.rebuild()}
+        if args.document_id:
+            raise InputError("document filter currently requires fts5")
+        hits = index.search(args.query, args.limit, hybrid=args.strategy == "hybrid")
+    return [h.model_dump() for h in hits]
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="legacyforge", description=__doc__)
-    parser.add_argument("--version", action="version", version=version("legacyforge"))
-    parser.parse_args(argv)
-    parser.print_help()
+    args = parser().parse_args(argv)
+    try:
+        result = run(args, Knowledge(Workspace(args.root, args.project)))
+    except (ValueError, OSError, sqlite3.Error, ImportError) as exc:
+        message = (
+            str(exc)
+            if isinstance(exc, InputError)
+            else "Invalid input or unavailable local dependency, path or index"
+        )
+        if isinstance(exc, ValidationError):
+            message = "Invalid project identifier, path or field"
+        print(
+            json.dumps(
+                {"status": "error", "errors": [{"code": "invalid_request", "message": message}]}
+            ),
+            file=sys.stderr,
+        )
+        return 2
+    if result is not None:
+        print(json.dumps({"status": "ok", "data": result}, ensure_ascii=True))
     return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
