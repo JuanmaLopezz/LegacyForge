@@ -1,4 +1,5 @@
 """Versioned boundary models shared by local tools and client adapters."""
+
 from pathlib import PureWindowsPath
 from typing import Annotated, Literal
 
@@ -7,8 +8,10 @@ from pydantic import AfterValidator, BaseModel, ConfigDict, Field, model_validat
 
 def relative_path(value: str) -> str:
     parts = value.split("/")
-    if any(not p or p in {".", ".."} or p.endswith((" ", "."))
-           or PureWindowsPath(p).is_reserved() for p in parts):
+    if any(
+        not p or p in {".", ".."} or p.endswith((" ", ".")) or PureWindowsPath(p).is_reserved()
+        for p in parts
+    ):
         raise ValueError("expected a relative file path with safe components")
     if any(ord(c) < 32 or c in '<>:"|?*\\' for c in value):
         raise ValueError("invalid file path")
@@ -46,6 +49,8 @@ class Document(Model):
     sha256: Digest
     version: Positive
     kind: str
+    encoding: str
+    updated_utc: str
     status: Literal["indexed"] = "indexed"
 
 

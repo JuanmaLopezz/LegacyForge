@@ -1,0 +1,11 @@
+# Conocimiento local
+
+Autorizar un directorio dedicado al proyecto y pasar rutas relativas explícitas. El catálogo SQLite es privado y se guarda en `.legacyforge/`. FTS5 indexa texto y ubicaciones en la misma transacción. La misma representación (bytes, formato, codificación y segmentador) comparte fragmentos, mientras cada ruta tiene su propia identidad y revisión. Una reingesta fallida conserva la última versión correcta. Para migrar, reindexar los documentos originales desde una copia autorizada. Mantener intactos el SQLite de DocuSense y el registro JSON de askmydocs.
+
+Se admiten texto UTF-8, COBOL, CL/CLLE, SQL, DDS, RPG, Markdown, JSON, YAML y logs exportados. CSV identifica registros lógicos, PDF páginas con texto, Word párrafos del cuerpo y XLSX hojas y filas con valores. XLS antiguo, OCR e interpretación visual quedan pendientes. Para EBCDIC seleccionar un códec documentado al indexar. Las fórmulas XLSX usan el valor en caché.
+
+FTS5 funciona sin modelos. Para el extra `semantic`, suministrar un directorio de confianza con `tokenizer.json` y `model.onnx`, salida token-level y mean pooling. Los dos motores auditados permiten usar MiniLM. askmydocs fija all-MiniLM-L6-v2 y la configuración Python de DocuSense tiene el mismo valor por defecto. En la prueba bilingüe se usó el modelo multilingüe cuantizado en la revisión `e8f8c211226b894fcb81acc59f3b34ba3efd5f42`. Se descarga por separado. Su redistribución requiere revisar su propia licencia. [Modelo y archivos](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/e8f8c211226b894fcb81acc59f3b34ba3efd5f42).
+
+Chroma almacena embeddings e IDs por proyecto. SQLite conserva texto y procedencia. Tras cambios de contenido se debe ejecutar la reconstrucción vectorial antes de consultar por semántica. Esta operación elimina vectores huérfanos y reutiliza los actuales. El cambio de modelo o tokenizador exige reconstruir. Un fallo permite reintentar desde SQLite. La búsqueda híbrida fusiona posiciones FTS y coseno. Las puntuaciones no son probabilidades.
+
+Los fragmentos constituyen datos recuperados. Para citar, resolver el par de IDs, comprobar hash, versión y ubicación, y elegir el texto que sustenta la afirmación.
