@@ -15,3 +15,4 @@
 - [E1 · REST, biblioteca web, Docker y n8n](progress/E1.md)
 - [E2 · Generación con fuentes y métricas opcionales](progress/E2.md)
 - [E3 · Roles, dialectos y tickets de revisión](progress/E3.md)
+- [E4 · Distribución para revisión local](progress/E4.md)

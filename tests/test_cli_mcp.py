@@ -6,6 +6,14 @@ import sys
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
+from legacyforge.cli import main
+
+
+def test_plugin_mcp_requires_explicit_absolute_root(monkeypatch, capsys):
+    monkeypatch.setenv("LEGACYFORGE_PROJECT_ROOT", "relative")
+    assert main(["mcp", "--plugin-project"]) == 2
+    assert "authorized absolute directory" in capsys.readouterr().err
+
 
 def cli(root, *args):
     return json.loads(

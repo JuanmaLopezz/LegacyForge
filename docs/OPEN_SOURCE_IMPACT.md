@@ -10,6 +10,8 @@ Anthropic mostraba formulario y términos para seis meses de Claude Ultra, con u
 
 **Resultado: elegibilidad personal sin verificar.** El MVP privado por sí solo no acredita distribución bajo licencia OSI ni una de las vías anteriores. La revisión de una persona solicitante también abarca antigüedad y estado de cuenta, contribución pública reciente, edad, residencia y restricciones de los términos. Otros proyectos del mantenedor están fuera del alcance auditado. Sin solicitud enviada.
 
+En E4 se volvieron a consultar la página y los términos oficiales el 4 de diciembre de 2026. Seguían mostrando la oferta y el formulario. Los términos exigen una cuenta GitHub de al menos dos años y actividad open source pública en los 90 días anteriores. La validación local del plugin y del índice Python acredita preparación técnica. No se verificaron nuevas métricas públicas ni un caso para la vía excepcional. [Términos §2](https://www.anthropic.com/claude-for-oss-terms) · [Formulario oficial](https://claude.com/contact-sales/claude-for-oss).
+
 ## English draft for the maintainer
 
 > I maintain LegacyForge, a local-first engineering toolkit for IBM i. It lets an engineer trace a change through COBOL and CL source members and retrieve supporting documentation with verifiable citations. Our synthetic demonstration identifies direct and transitive dependents of a shared copybook. We tested the installed package through the CLI and an MCP client.

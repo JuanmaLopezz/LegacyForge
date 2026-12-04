@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1 · Local distribution review
+
+Adds a standalone package description for PyPI, a Claude Code plugin build, and local checks for index installation and plugin loading.
+
 ## 0.4.0 · Local review build
 
 Extends the kit to eighteen profiles, expands static analysis for IBM i, GnuCOBOL and Enterprise COBOL subsets, and adds evidence-bound review tickets. [Coverage and validation](docs/progress/E3.md).

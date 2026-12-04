@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import sqlite3
 import sys
 from importlib.metadata import version
@@ -24,7 +25,11 @@ def parser():
     cmds = cli.add_subparsers(dest="command", required=True)
     for name in ("init", "doctor", "status"):
         cmds.add_parser(name)
-    cmds.add_parser("mcp").add_argument("--model", type=Path, help="trusted local encoder")
+    mcp = cmds.add_parser("mcp")
+    mcp.add_argument("--model", type=Path, help="trusted local encoder")
+    mcp.add_argument(
+        "--plugin-project", action="store_true", help="use explicit plugin environment scope"
+    )
     answer = cmds.add_parser("answer", help="generate a cited extract from local evidence")
     answer.add_argument("query")
     answer.add_argument("--provider", choices=["ollama", "openai", "anthropic"], required=True)
@@ -170,6 +175,12 @@ def run(args, engine):
 def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
     try:
+        if args.command == "mcp" and args.plugin_project:
+            root = Path(os.environ.get("LEGACYFORGE_PROJECT_ROOT", ""))
+            if not root.is_absolute():
+                raise InputError("set LEGACYFORGE_PROJECT_ROOT to an authorized absolute directory")
+            args.root = root
+            args.project = os.environ.get("LEGACYFORGE_PROJECT_ID", "demo")
         result = run(args, Knowledge(Workspace(args.root, args.project)))
     except (ValueError, OSError, sqlite3.Error, ImportError) as exc:
         message = (
