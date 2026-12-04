@@ -1,0 +1,16 @@
+# Camino crítico y ampliaciones
+
+| Entrega | Dependencias | Resultado que se revisa |
+|---|---|---|
+| A0 | — | Auditoría, baseline, permisos y migración |
+| A1 | A0 | Paquete y contratos de dominio |
+| A2 | A1 | Perfiles, estándares y ejemplos IBM i |
+| A3 | A1 | Motor de documentos y citas |
+| A4 | A2, A3 | CLI, MCP stdio e integración de clientes |
+| A5 | A1 | Índice estático y grafo |
+| A6 | A4, A5 | Ticket de impacto/diseño con evidencias |
+| A7 | A6 | Pruebas integradas, seguridad, evaluación y CI |
+| A8 | A7 | Instalación, documentación y revisión open source |
+| A9 | A8 | Gate verificable y evaluación de candidatura |
+
+E1 conserva API REST, UI, Docker y n8n. E2 conserva proveedores y observabilidad avanzada. E3 amplía dialectos, grafo y workflows. E4 contempla distribución, PyPI, plugin y adopción tras autorización. Los detalles normativos y dependencias permanecen en el [enrutador](../.legacyforge-plan/ROUTER.md). [Estado](IMPLEMENTATION_STATUS.md).

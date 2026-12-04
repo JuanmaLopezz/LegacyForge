@@ -1,0 +1,28 @@
+# Estado operativo — sobrescribir de forma compacta al cerrar cada tarea
+
+- Estado: EN CURSO. Registros ejecutados en docs/progress/.
+- Rama: feature/legacyforge. Base: ef9e3f6929a9a0aac47ee5836cb5040e715f3c76.
+- Tarea activa: A1.
+- Aprobación publicación/licencia: NO CONCEDIDA.
+- Decisiones vigentes: D0 nombre LegacyForge provisional; D1 agencia como repo principal; D2 motor RAG único, SQLite + ChromaDB como punto de partida; D3 MVP local-first, MCP de recuperación sin segunda llamada LLM. Confirmar mediante auditoría.
+- Bloqueos actuales: derechos de redistribución sin confirmar; sin entorno de compilación IBM i.
+- Evidencia: docs/IMPLEMENTATION_STATUS.md.
+
+| Tarea | Estado | Evidencia breve / enlace relativo |
+|---|---|---|
+| A0 | DONE | docs/progress/A0.md |
+| A1 | TODO | — |
+| A2 | TODO | — |
+| A3 | TODO | — |
+| A4 | TODO | — |
+| A5 | TODO | — |
+| A6 | TODO | — |
+| A7 | TODO | — |
+| A8 | TODO | — |
+| A9 | TODO | — |
+| E1 | BACKLOG | — |
+| E2 | BACKLOG | — |
+| E3 | BACKLOG | — |
+| E4 | BACKLOG | — |
+
+Mantener este fichero breve (~1 página; solo estado vigente). Los detalles van en `docs/IMPLEMENTATION_STATUS.md` como índice compacto y en registros por tarea (`docs/progress/Ax.md`). No pegar outputs extensos, secretos ni historial completo. Si se reabre una tarea, sustituir el estado y enlazar la nueva evidencia.
