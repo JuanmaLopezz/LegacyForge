@@ -8,3 +8,4 @@
 - [A3 · Motor local con citas y recuperación híbrida](progress/A3.md)
 - [A4 · CLI y MCP por stdio](progress/A4.md)
 - [A5 · Grafo estático de dependencias](progress/A5.md)
+- [A6 · Workflow de impacto y diseño](progress/A6.md)

@@ -37,10 +37,18 @@ def parser():
     analyze.add_argument("paths", nargs="+")
     analyze.add_argument("--format", choices=["auto", "fixed", "free"], default="auto")
     cmds.add_parser("impact").add_argument("symbol")
+    ticket = cmds.add_parser("workflow")
+    ticket.add_argument("ticket")
+    ticket.add_argument("symbol")
+    ticket.add_argument("query")
     return cli
 
 
 def run(args, engine):
+    if args.command == "workflow":
+        from .workflows import workflow
+
+        return workflow(engine, args.ticket, args.symbol, args.query)
     if args.command in {"analyze", "impact"}:
         from .analysis import analyze, impact, load_graph
 

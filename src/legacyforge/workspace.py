@@ -29,14 +29,14 @@ def is_link(path: Path) -> bool:
 def checked(root: Path, parts: tuple[str, ...]) -> Path:
     path = root
     for part in parts:
+        if part in {"", ".", ".."} or Path(part).name != part or Path(part).drive:
+            raise InputError("invalid project path component")
         path /= part
         try:
             if is_link(path):
                 raise InputError("links and reparse points are excluded")
         except FileNotFoundError:
             pass
-    if not path.resolve().is_relative_to(root):
-        raise InputError("path outside project")
     return path
 
 

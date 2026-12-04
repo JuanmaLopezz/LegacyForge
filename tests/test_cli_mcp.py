@@ -21,6 +21,10 @@ def test_cli_to_stdio(tmp_path):
     doc = cli(tmp_path, "index", "manual.md")[0]
     hit = cli(tmp_path, "search", "transferencias")[0]
     assert doc["document_id"] == hit["reference"]["document"]["document_id"]
+    (tmp_path / "batch.cbl").write_text("PROGRAM-ID. BATCH.\nCOPY LEDGER.", encoding="utf-8")
+    (tmp_path / "LEDGER.cpy").write_text("01 AMOUNT PIC 99.", encoding="utf-8")
+    cli(tmp_path, "analyze", "batch.cbl", "LEDGER.cpy")
+    ticket = cli(tmp_path, "workflow", "T1", "LEDGER", "transferencias")
 
     async def verify():
         params = StdioServerParameters(
@@ -49,5 +53,9 @@ def test_cli_to_stdio(tmp_path):
             assert json.loads(ins.content[0].text)["data"]["text"] == hit["text"]
             invalid = await session.call_tool("search_knowledge", {"query": "x", "limit": 999})
             assert json.loads(invalid.content[0].text)["status"] == "error"
+            impact = await session.call_tool("analyze_impact", {"symbol": "LEDGER"})
+            assert json.loads(impact.content[0].text)["data"]["direct"] == ["batch.cbl"]
+            result = await session.call_tool("get_ticket_context", {"ticket": "T1"})
+            assert json.loads(result.content[0].text)["data"] == ticket
 
     asyncio.run(verify())
