@@ -22,3 +22,8 @@ jobs:
       - run: uv run --locked python benchmarks/evaluate.py
       - run: uv audit --locked --no-extra semantic
       - run: uv build --out-dir dist
+      - name: Install wheel and exercise the bundled example
+        run: |
+          uv venv --python 3.11 "$RUNNER_TEMP/lf-wheel"
+          uv pip install --python "$RUNNER_TEMP/lf-wheel/bin/python" dist/*.whl
+          "$RUNNER_TEMP/lf-wheel/bin/python" -I scripts/smoke_install.py

@@ -1,5 +1,14 @@
 # Arquitectura de LegacyForge
 
-El toolkit se ejecuta en el equipo del usuario. La CLI y el servidor MCP invocan la misma biblioteca Python. La recuperación devuelve texto, referencias verificables y limitaciones. El análisis de código produce un grafo estático. El workflow combina ambos resultados en un directorio de ticket.
+La CLI crea un Workspace con una raíz autorizada y un identificador de proyecto. El servidor MCP recibe ese mismo ámbito en el arranque. Sus herramientas exponen consultas, resolución de citas y análisis de una instantánea. Las escrituras se solicitan explícitamente en la CLI.
 
-SQLite proporciona transacciones para catálogo y fragmentos. La selección de índice local y la consistencia entre índices se concretan en A1/A3. La integración con proveedores externos queda en E2. [Procedencia de los componentes](MIGRATION.md).
+| Módulo | Responsabilidad |
+|---|---|
+| workspace, contracts | Confinamiento, IDs, límites, referencias, evidencia estructurada |
+| readers, knowledge | Extracción con localizadores, transacción SQLite, almacenamiento compartido por contenido y FTS5 |
+| vectors | Extra local. ONNX y Chroma con modelo identificado por hash, generación y reconciliación |
+| analysis | Lexer conservador, instantánea de símbolos y aristas, impacto directo y transitivo |
+| workflows | Verifica hash y cita, produce diseño y manifiesto por ticket, conserva verificaciones y aprobación pendientes |
+| cli, mcp_server | Adaptadores del mismo núcleo; MCP usa el transporte stdio del SDK oficial |
+
+`agents/` contiene los perfiles canónicos. Los adaptadores nativos de Claude los referencian por ruta. El kit del paquete aporta perfiles, estándares, plantillas y el ejemplo. [Decisión de arquitectura](decisions/0001-local-core.md) · [Procedencia](MIGRATION.md) · [Consistencia de índices](KNOWLEDGE.md).

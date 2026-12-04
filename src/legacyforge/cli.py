@@ -33,6 +33,9 @@ def parser():
     search.add_argument("--document-id")
     cmds.add_parser("vectors").add_argument("--model", type=Path, required=True)
     cmds.add_parser("delete").add_argument("document_id")
+    cmds.add_parser("kit", help="create a fresh project with profiles and a demo").add_argument(
+        "name"
+    )
     analyze = cmds.add_parser("analyze", help="replace the graph with this explicit source set")
     analyze.add_argument("paths", nargs="+")
     analyze.add_argument("--format", choices=["auto", "fixed", "free"], default="auto")
@@ -45,6 +48,10 @@ def parser():
 
 
 def run(args, engine):
+    if args.command == "kit":
+        from .kit import create_kit
+
+        return create_kit(engine.workspace, args.name)
     if args.command == "workflow":
         from .workflows import workflow
 

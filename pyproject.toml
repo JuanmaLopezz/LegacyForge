@@ -19,6 +19,9 @@ dependencies = [
 [project.scripts]
 legacyforge = "legacyforge.cli:main"
 
+[project.urls]
+Repository = "https://github.com/JuanmaLopezz/agency-agents-cobol"
+
 [project.optional-dependencies]
 semantic = [
     "chromadb>=1.1,<2",
@@ -31,7 +34,23 @@ semantic = [
 dev = ["pytest>=8.3,<10", "ruff>=0.9,<1"]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/legacyforge"]
+only-include = ["src/legacyforge", "agents", ".claude/agents", "templates", "standards", "examples/demo"]
+
+[tool.hatch.build.targets.wheel.sources]
+"src" = ""
+"agents" = "legacyforge/kit/agents"
+".claude/agents" = "legacyforge/kit/.claude/agents"
+"templates" = "legacyforge/kit/templates"
+"standards" = "legacyforge/kit/standards"
+"examples/demo" = "legacyforge/kit/examples/demo"
+
+[tool.hatch.build.targets.wheel.force-include]
+"config/project_config.yaml" = "legacyforge/kit/config/project_config.yaml"
+"AGENTS.md" = "legacyforge/kit/AGENTS.md"
+"CLAUDE.md" = "legacyforge/kit/CLAUDE.md"
+
+[tool.hatch.build.targets.sdist]
+only-include = ["src", "agents", ".claude/agents", "templates", "standards", "config/project_config.yaml", "examples/demo", "AGENTS.md", "CLAUDE.md", "pyproject.toml", "README.md", "README.es.md", "tests", "scripts", "benchmarks", "uv.lock"]
 
 [tool.ruff]
 target-version = "py311"
