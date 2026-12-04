@@ -9,8 +9,9 @@ from typing import Annotated, Literal
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse, Response
+from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from fastapi.staticfiles import StaticFiles
 from pydantic import Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
@@ -79,6 +80,24 @@ def create_app(engine: Knowledge, write_token: str, read_token: str = "") -> Fas
     app.add_middleware(BodyLimit)
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "api"])
     bearer = HTTPBearer(auto_error=False)
+    assets = Path(__file__).with_name("static")
+    app.mount("/assets", StaticFiles(directory=assets), name="assets")
+
+    @app.middleware("http")
+    async def local_headers(request, call_next):
+        response = await call_next(request)
+        response.headers["Content-Security-Policy"] = (
+            "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; "
+            "img-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+        )
+        response.headers["Cache-Control"] = "no-store"
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["Referrer-Policy"] = "no-referrer"
+        return response
+
+    @app.get("/", include_in_schema=False)
+    def interface():
+        return FileResponse(assets / "index.html")
 
     def role(auth: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)]):
         supplied = auth.credentials.encode() if auth else b""
