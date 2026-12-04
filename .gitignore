@@ -37,3 +37,13 @@ workspaces/*/tmp/
 # Archivos de backup
 *.bak
 *.orig
+
+# Local Python runtime, build products and private indices
+.venv/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.egg-info/
+dist/
+build/
+.legacyforge/
