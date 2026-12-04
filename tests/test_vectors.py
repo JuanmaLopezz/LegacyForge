@@ -46,6 +46,8 @@ def test_vector_reconciliation(tmp_path):
     index = Vectors(engine, FixtureEncoder())
     assert index.rebuild() == 2
     hit = index.search("saldo", hybrid=True)[0]
+    archive = next(d for d in engine.documents() if d.path == "archivo.md")
+    assert index.search("saldo", document_id=archive.document_id)[0].text == "archivo"
     assert hit.text == "saldo" and hit.strategy == "hybrid"
     engine.delete(hit.reference.document.document_id)
     with pytest.raises(InputError):

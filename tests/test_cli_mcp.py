@@ -19,6 +19,7 @@ def test_cli_to_stdio(tmp_path):
     (tmp_path / "manual.md").write_text("El lote registra transferencias.", encoding="utf-8")
     assert cli(tmp_path, "init")["documents"] == 0
     doc = cli(tmp_path, "index", "manual.md")[0]
+    assert cli(tmp_path, "delete", doc["document_id"])["preview"] == doc
     hit = cli(tmp_path, "search", "transferencias")[0]
     assert doc["document_id"] == hit["reference"]["document"]["document_id"]
     (tmp_path / "batch.cbl").write_text("PROGRAM-ID. BATCH.\nCOPY LEDGER.", encoding="utf-8")

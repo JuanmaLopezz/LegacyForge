@@ -14,7 +14,7 @@ from .workflows import current_source, ticket_context, validate
 from .workspace import InputError
 
 
-def build_server(engine: Knowledge):
+def build_server(engine: Knowledge, vectors=None):
     server = FastMCP(
         "LegacyForge",
         log_level="CRITICAL",
@@ -47,14 +47,22 @@ def build_server(engine: Knowledge):
             raise InputError("invalid identifier") from None
 
     @server.tool()
-    def search_knowledge(query: str, limit: int = 5, document_id: str | None = None) -> dict:
+    def search_knowledge(
+        query: str, limit: int = 5, document_id: str | None = None, strategy: str = "fts5"
+    ) -> dict:
         """Retrieve local fragments with verifiable source references."""
 
         def search():
-            return [
-                h.model_dump()
-                for h in engine.search(query, limit, safe_id(document_id) if document_id else None)
-            ]
+            selected = safe_id(document_id) if document_id is not None else None
+            if strategy == "fts5":
+                hits = engine.search(query, limit, selected)
+            elif strategy in {"semantic", "hybrid"} and vectors is not None:
+                hits = vectors.search(
+                    query, limit, document_id=selected, hybrid=strategy == "hybrid"
+                )
+            else:
+                raise InputError("search strategy unavailable for this server")
+            return [h.model_dump() for h in hits]
 
         return read(search)
 

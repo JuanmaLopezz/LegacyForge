@@ -20,8 +20,9 @@ def parser():
     cli.add_argument("--root", type=Path, default=Path.cwd(), help="authorized project directory")
     cli.add_argument("--project", default="demo", help="local project identifier")
     cmds = cli.add_subparsers(dest="command", required=True)
-    for name in ("init", "doctor", "status", "mcp"):
+    for name in ("init", "doctor", "status"):
         cmds.add_parser(name)
+    cmds.add_parser("mcp").add_argument("--model", type=Path, help="trusted local encoder")
     index = cmds.add_parser("index")
     index.add_argument("paths", nargs="+", help="explicit project-relative source paths")
     index.add_argument("--encoding", default="utf-8-sig")
@@ -32,7 +33,9 @@ def parser():
     search.add_argument("--model", type=Path)
     search.add_argument("--document-id")
     cmds.add_parser("vectors").add_argument("--model", type=Path, required=True)
-    cmds.add_parser("delete").add_argument("document_id")
+    delete = cmds.add_parser("delete", help="preview removal of an indexed document")
+    delete.add_argument("document_id")
+    delete.add_argument("--confirm", action="store_true", help="commit this index change")
     cmds.add_parser("kit", help="create a fresh project with profiles and a demo").add_argument(
         "name"
     )
@@ -80,12 +83,24 @@ def run(args, engine):
     if args.command == "index":
         return [engine.ingest(p, args.encoding).model_dump() for p in args.paths]
     if args.command == "delete":
+        if not args.confirm:
+            from .client import document
+
+            return {
+                "preview": document(engine, args.document_id).model_dump(),
+                "next_action": "Repeat with --confirm to remove this document from the index.",
+            }
         engine.delete(args.document_id)
         return {"deleted": args.document_id}
     if args.command == "mcp":
         from .mcp_server import build_server
 
-        build_server(engine).run(transport="stdio")
+        vectors = None
+        if args.model:
+            from .vectors import Encoder, Vectors
+
+            vectors = Vectors(engine, Encoder(args.model))
+        build_server(engine, vectors).run(transport="stdio")
         return None
     if args.command == "search" and args.strategy == "fts5":
         hits = engine.search(args.query, args.limit, args.document_id)
@@ -97,9 +112,9 @@ def run(args, engine):
         index = Vectors(engine, Encoder(args.model))
         if args.command == "vectors":
             return {"indexed_vectors": index.rebuild()}
-        if args.document_id:
-            raise InputError("document filter currently requires fts5")
-        hits = index.search(args.query, args.limit, hybrid=args.strategy == "hybrid")
+        hits = index.search(
+            args.query, args.limit, document_id=args.document_id, hybrid=args.strategy == "hybrid"
+        )
     return [h.model_dump() for h in hits]
 
 

@@ -52,5 +52,8 @@ def create_kit(workspace, name):
                         shutil.copyfile(path, out)
             else:
                 shutil.copyfile(original, target)
+        (stage / ".gitignore").write_text(
+            ".legacyforge/\nworkspaces/\n.env*\n*.local.yaml\n", encoding="utf-8"
+        )
         stage.rename(dest)
     return {"directory": name, "example": "examples/demo"}

@@ -159,15 +159,19 @@ def parse_member(workspace, path, format):
         path=path,
         location=location(start),
     )
-    return digest(data), symbol, refs, warnings
+    return digest(data), symbol, refs, warnings, len(data)
 
 
 def analyze(engine: Knowledge, paths: list[str], format: Literal["auto", "fixed", "free"] = "auto"):
     if not 1 <= len(paths) <= 500 or format not in {"auto", "fixed", "free"}:
         raise InputError("invalid analysis scope or format")
     hashes, symbols, raw, warnings = {}, {}, {}, []
+    total_bytes = 0
     for path in sorted(set(paths)):
-        sha, symbol, refs, notes = parse_member(engine.workspace, path, format)
+        sha, symbol, refs, notes, size = parse_member(engine.workspace, path, format)
+        total_bytes += size
+        if total_bytes > 16 * 1024**2:
+            raise InputError("analysis scope exceeds 16 MiB")
         hashes[path], symbols[path], raw[path] = sha, symbol, refs
         warnings.extend(notes)
     names = defaultdict(list)

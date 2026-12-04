@@ -92,7 +92,7 @@ class Vectors:
             )
             return collection.count()
 
-    def search(self, query, limit=5, *, hybrid=False):
+    def search(self, query, limit=5, *, hybrid=False, document_id=None):
         if not query.strip() or len(query) > 1000 or not 1 <= limit <= 50:
             raise InputError("invalid vector search bounds")
         with self.engine.connect() as db:
@@ -102,24 +102,35 @@ class Vectors:
             collection = self._client().get_collection(
                 "lf-" + self.encoder.identity[:40], embedding_function=None
             )
-            count = collection.count()
+            allowed = None
+            if document_id is not None:
+                allowed = [
+                    r[0]
+                    for r in db.execute("SELECT k.id" + CHUNKS + " WHERE d.id=?", (document_id,))
+                ]
+            count = collection.count() if allowed is None else len(allowed)
             if not count:
                 return []
             matches = collection.query(
                 query_embeddings=self.encoder.encode([query]),
+                ids=allowed,
                 n_results=min(count, limit * 2),
                 include=["distances"],
             )
             semantic = []
             for cid, dist in zip(matches["ids"][0], matches["distances"][0]):
                 row = db.execute(
-                    "SELECT " + HITS + CHUNKS + " WHERE k.id=? ORDER BY d.path LIMIT 1", (cid,)
+                    "SELECT "
+                    + HITS
+                    + CHUNKS
+                    + " WHERE k.id=? AND (? IS NULL OR d.id=?) ORDER BY d.path LIMIT 1",
+                    (cid, document_id, document_id),
                 ).fetchone()
                 if row is not None:
                     semantic.append(self.engine._hit(row, "semantic", 1 - dist))
             if hybrid:
                 ranked = {}
-                for group in (semantic, self.engine.search(query, limit)):
+                for group in (semantic, self.engine.search(query, limit, document_id)):
                     for rank, hit in enumerate(group, 1):
                         cid = hit.reference.chunk_id
                         score = ranked[cid].score if cid in ranked else 0
