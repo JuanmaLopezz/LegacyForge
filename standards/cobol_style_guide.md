@@ -6,7 +6,7 @@ Versión: 1.1 | Fecha: 2024-01-01 | Autor: [ESTÁNDARES]
 
 ## 1. Estructura del programa
 
-### 1.1 Orden de divisiones (obligatorio)
+### 1.1 Orden de las divisiones presentes
 ```
 IDENTIFICATION DIVISION
 ENVIRONMENT DIVISION
@@ -40,7 +40,7 @@ PROCEDURE DIVISION
 | 1–6 | Área de secuencia (dejar en blanco) |
 | 7 | Indicador: `*` comentario, `-` continuación |
 | 8–11 | Área A: DIVISION, SECTION, párrafos nivel 01/77/88 |
-| 12–72 | Área B: sentencias y datos nivel > 01 |
+| 12–72 | Formato fijo, área B: sentencias y datos nivel > 01 |
 | 73–80 | Identificación (opcional) |
 
 ---
@@ -53,7 +53,7 @@ PROCEDURE DIVISION
 |------|---------|---------|
 | WORKING-STORAGE general | `WS-` | `WS-FECHA-PROCESO` |
 | WORKING-STORAGE numérica | `WN-` | `WN-TOTAL-IMPORTE` |
-| LINKAGE SECTION | `LS-` | `LS-COMMAREA` |
+| LINKAGE SECTION | `LS-` | `LS-PARAMETRO` |
 | FILE SECTION entrada | `IN-` | `IN-REGISTRO-CLIENTE` |
 | FILE SECTION salida | `OUT-` | `OUT-REGISTRO-SALIDA` |
 | Switches / flags | `SW-` | `SW-FIN-FICHERO` |
@@ -173,7 +173,7 @@ Cada párrafo debe terminar con un párrafo de salida:
 ## 9. COPY statements
 
 - Usar `COPY` con nombre explícito, sin `REPLACING` salvo necesidad justificada.
-- Ubicación: WORKING-STORAGE para datos, LINKAGE para COMMAREA.
+- Ubicación: WORKING-STORAGE para datos, LINKAGE para parámetros de llamada.
 - Nombre del copybook: 8 chars máximo, sin extensión en el `COPY`.
 
 ---
@@ -182,7 +182,7 @@ Cada párrafo debe terminar con un párrafo de salida:
 
 ```
 [ ] Cabecera de programa presente y completa
-[ ] 4 divisiones en orden correcto
+[ ] Divisiones necesarias en orden correcto
 [ ] Naming conventions correctas (WS-, WN-, IN-, OUT-, SW-)
 [ ] Párrafos numerados con sufijo -EXIT
 [ ] Sin ALTER, GO TO libre, NEXT SENTENCE

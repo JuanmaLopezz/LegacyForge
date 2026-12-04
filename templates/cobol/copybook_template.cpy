@@ -8,7 +8,7 @@
       *----------------------------------------------------------------*
       * USO:                                                         *
       *   BATCH: COPY XXXXXXXXCPY en WORKING-STORAGE SECTION         *
-      *   CICS : COPY XXXXXXXXCPY en LINKAGE SECTION (COMMAREA)      *
+      *   Parametros por referencia: LINKAGE SECTION.
       *----------------------------------------------------------------*
       * MODIFICACIONES:                                              *
       * FECHA       AUTOR         DESCRIPCION                        *
