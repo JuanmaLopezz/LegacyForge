@@ -9,8 +9,10 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
+from .analysis import DIALECTS
 from .client import context
 from .knowledge import Knowledge
+from .workflows import CASES
 from .workspace import InputError, Workspace
 
 
@@ -59,11 +61,21 @@ def parser():
     analyze = cmds.add_parser("analyze", help="replace the graph with this explicit source set")
     analyze.add_argument("paths", nargs="+")
     analyze.add_argument("--format", choices=["auto", "fixed", "free"], default="auto")
+    analyze.add_argument("--dialect", choices=DIALECTS, default="ibmi")
     cmds.add_parser("impact").add_argument("symbol")
+    graph = cmds.add_parser("graph", help="inspect current declarations and references in a member")
+    graph.add_argument("path")
+    graph.add_argument("--offset", type=int, default=0)
+    graph.add_argument("--limit", type=int, default=50)
     ticket = cmds.add_parser("workflow")
     ticket.add_argument("ticket")
     ticket.add_argument("symbol")
     ticket.add_argument("query")
+    review = cmds.add_parser("review", help="prepare an evidence-bound review ticket")
+    review.add_argument("ticket")
+    review.add_argument("--case", required=True, choices=CASES)
+    review.add_argument("--symbol")
+    review.add_argument("--query")
     return cli
 
 
@@ -84,21 +96,29 @@ def run(args, engine):
         from .kit import create_kit
 
         return create_kit(engine.workspace, args.name)
-    if args.command == "workflow":
+    if args.command in {"workflow", "review"}:
         from .workflows import workflow
 
-        return workflow(engine, args.ticket, args.symbol, args.query)
-    if args.command in {"analyze", "impact"}:
-        from .analysis import analyze, impact, load_graph
+        return workflow(engine, args.ticket, args.symbol, args.query, getattr(args, "case", None))
+    if args.command in {"analyze", "impact", "graph"}:
+        from .analysis import analyze, describe, impact, load_graph
+        from .workflows import current_source
 
         if args.command == "analyze":
-            graph = analyze(engine, args.paths, args.format)
+            graph = analyze(engine, args.paths, args.format, args.dialect)
             return {
                 "symbols": len(graph.symbols),
                 "edges": len(graph.edges),
+                "declarations": len(graph.declarations),
+                "operations": len(graph.operations),
+                "dialect": graph.dialect,
                 "warnings": graph.warnings,
             }
-        return impact(load_graph(engine), args.symbol)
+        graph = load_graph(engine)
+        if args.command == "graph":
+            current_source(engine, graph, args.path)
+            return describe(graph, args.path, args.offset, args.limit)
+        return impact(graph, args.symbol)
     if args.command == "doctor":
         with sqlite3.connect(":memory:") as db:
             db.execute("CREATE VIRTUAL TABLE probe USING fts5(text)")

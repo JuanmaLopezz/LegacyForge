@@ -8,7 +8,16 @@ def test_claude_profiles_match_catalog():
     adapters = dict(runpy.run_path(str(ROOT / "scripts/sync_agents.py"))["adapters"]())
     actual = {p.stem: p.read_text(encoding="utf-8") for p in (ROOT / ".claude/agents").glob("*.md")}
     assert actual == adapters
-    assert len(actual) >= 11
+    assert len(actual) == 18
+    assert {
+        "ingeniero-conocimiento",
+        "analista-impacto",
+        "ingeniero-modernizacion",
+        "investigador-incidentes",
+        "ingeniero-rendimiento",
+        "analista-funcional",
+        "programador-interactivo",
+    } <= actual.keys()
 
 
 def test_platform_templates():

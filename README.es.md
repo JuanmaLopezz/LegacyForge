@@ -2,7 +2,7 @@
 
 La CLI incluye generación opcional con citas y métricas. [Proveedores, consentimiento y pruebas locales](docs/progress/E2.md).
 
-Localiza qué programas dependen de un COPYBOOK y prepara un diseño con referencias comprobables. La CLI y el servidor MCP de lectura comparten un motor Python local. El kit incluye once perfiles de Claude Code e instrucciones para el flujo secuencial de Codex.
+Localiza qué programas dependen de un COPYBOOK y prepara un diseño con referencias comprobables. La CLI y el servidor MCP de lectura comparten un motor Python local. El kit incluye dieciocho perfiles de Claude Code e instrucciones para el flujo secuencial de Codex. [Dialectos y tickets de revisión](docs/progress/E3.md).
 
 ## Probar el cambio de precisión de LEDGER
 

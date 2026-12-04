@@ -1,6 +1,6 @@
 # LegacyForge for IBM i
 
-Trace a proposed COBOL change from a copybook to its callers, then retrieve the source material behind the design. LegacyForge runs locally. The CLI and read-only MCP server share one Python engine. The included project kit supplies eleven Claude Code agent adapters and a sequential Codex workflow. The project is under internal review. [Español](README.es.md).
+Trace a proposed COBOL change from a copybook to its callers, then retrieve the source material behind the design. LegacyForge runs locally. The CLI and read-only MCP server share one Python engine. The project kit supplies eighteen Claude Code agent adapters and a sequential Codex workflow. The project is under internal review. [Español](README.es.md) · [Dialect coverage and review tickets](docs/progress/E3.md).
 
 ## Try a copybook change
 

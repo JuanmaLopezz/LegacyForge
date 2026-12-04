@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0 · Local review build
+
+Extends the kit to eighteen profiles, expands static analysis for IBM i, GnuCOBOL and Enterprise COBOL subsets, and adds evidence-bound review tickets. [Coverage and validation](docs/progress/E3.md).
+
 ## 0.2.0 · Local review build
 
 Adds a project-scoped REST API, a browser library with verifiable citations, a loopback Docker Compose deployment and an optional authenticated n8n search workflow. Uploads and native documents share the local catalog and ticket workflow. [Setup and migration](docs/WEB.md).

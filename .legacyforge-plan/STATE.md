@@ -1,6 +1,6 @@
 # Estado operativo · 4 de diciembre de 2026
 
-- MVP A0–A9 y ampliaciones E1 y E2 validados localmente. Última entrega: [E2 · generación con fuentes y métricas](../docs/progress/E2.md).
+- MVP A0–A9 y ampliaciones E1–E3 validados localmente. Última entrega: [E3 · roles, dialectos y tickets de revisión](../docs/progress/E3.md).
 - Rama `feature/legacyforge`, base `ef9e3f6929a9a0aac47ee5836cb5040e715f3c76`. Nombre LegacyForge provisional.
 - Motor SQLite/FTS5 con extra Chroma/ONNX. CLI, MCP, REST y biblioteca web comparten catálogo y referencias. El webhook de n8n consulta REST con una clave lectora.
 - Distribución y cambios de licencia/visibilidad pendientes de autorización. Chroma tiene cuatro avisos abiertos. IBM i y CI remota sin ejecutar. Elegibilidad de candidatura sin verificar.
@@ -21,7 +21,7 @@
 | A9 | DONE | [Gate y candidatura](../docs/progress/A9.md) |
 | E1 | DONE | [Pruebas REST, navegador, Docker y n8n](../docs/progress/E1.md) · [Arranque y migración de clientes](../docs/WEB.md) |
 | E2 | DONE | Wheel 0.3.0. Suite local: 40 pruebas aprobadas en 13,40 s, incluidas cinco de E2 repetidas desde la wheel en aislamiento. Contratos Ollama, OpenAI y Anthropic con servidores simulados en loopback. Langfuse con transporte en memoria. Sin envíos externos. Inferencia con pesos generativos y recepción en una instancia real de Langfuse pendientes de disponibilidad local. [Evidencia](../docs/progress/E2.md) |
-| E3 | BACKLOG | Siete roles, dialectos, grafo y workflows ampliados · A6 |
+| E3 | DONE | Wheel 0.4.0. 57 pruebas locales aprobadas en 14,45 s. Claude Code detectó 18 perfiles. Grafo CLI/MCP y tickets comprobados desde una instalación aislada. Doce casos de revisión y tres dialectos probados con fuentes sintéticas. Compilación y ejecución fuera del gate comprobado. [Evidencia y límites](../docs/progress/E3.md) |
 | E4 | BACKLOG | Distribución pública, plugin, PyPI y adopción · A9 + autorización |
 
 Los requisitos detallados siguen en [ROUTER](ROUTER.md) y sus módulos. Próximas decisiones humanas en [la revisión de release](../docs/RELEASE.md).

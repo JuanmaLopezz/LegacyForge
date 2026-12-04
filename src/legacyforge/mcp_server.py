@@ -7,7 +7,7 @@ from mcp.server.fastmcp import FastMCP
 from pydantic import TypeAdapter, ValidationError
 
 from . import client
-from .analysis import impact, load_graph
+from .analysis import describe, impact, load_graph
 from .contracts import Digest
 from .knowledge import Knowledge
 from .workflows import current_source, ticket_context, validate
@@ -109,6 +109,17 @@ def build_server(engine: Knowledge, vectors=None):
     def analyze_impact(symbol: str) -> dict:
         """Report direct and transitive dependents of an indexed source unit."""
         return read(lambda: impact(load_graph(engine), symbol))
+
+    @server.tool()
+    def inspect_source_graph(path: str, offset: int = 0, limit: int = 25) -> dict:
+        """Page through declarations and edges in a current project source member."""
+
+        def inspect():
+            graph = load_graph(engine)
+            current_source(engine, graph, path)
+            return describe(graph, path, offset, limit)
+
+        return read(inspect)
 
     @server.tool()
     def search_code(path: str, query: str, limit: int = 10) -> dict:

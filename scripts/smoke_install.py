@@ -67,7 +67,7 @@ def smoke(web=False):
         run("kit", "demo-kit")
         root = base / "demo-kit"
         prefix = ["--root", str(root)]
-        assert len(list((root / ".claude/agents").glob("*.md"))) == 11
+        assert len(list((root / ".claude/agents").glob("*.md"))) == 18
         run(*prefix, "index", "examples/demo/guide.md")
         hit = run(*prefix, "search", "liquidación")[0]
         paths = [
@@ -79,6 +79,20 @@ def smoke(web=False):
         assert report["transitive"] == [paths[3]]
         ticket = run(*prefix, "workflow", "LF-001", "LEDGER", "liquidación")
         assert ticket["status"] == "proposed"
+        graph = run(*prefix, "graph", paths[0], "--limit", "25")
+        assert any(row["kind"] == "division" for row in graph["entries"])
+        review = run(
+            *prefix,
+            "review",
+            "LF-002",
+            "--case",
+            "modernization",
+            "--symbol",
+            "LEDGER",
+            "--query",
+            "liquidación",
+        )
+        assert review["human_approval"] == "pending"
 
         async def verify():
             params = StdioServerParameters(command=str(exe), args=[*prefix, "mcp"], cwd=str(base))
@@ -88,6 +102,8 @@ def smoke(web=False):
                 assert json.loads(found.content[0].text)["data"][0] == hit
                 checked = await session.call_tool("get_ticket_context", {"ticket": "LF-001"})
                 assert json.loads(checked.content[0].text)["data"] == ticket
+                member = await session.call_tool("inspect_source_graph", {"path": paths[0]})
+                assert json.loads(member.content[0].text)["data"] == graph
 
         asyncio.run(verify())
         print("PASS installed CLI, kit, FTS5, verified citation, graph, workflow and MCP session")

@@ -29,6 +29,7 @@ def test_graph_evidence_cycles_and_staleness(tmp_path):
     multiline = next(e for e in graph.edges if e.expression == "TWO")
     assert (multiline.location.start, multiline.location.end) == (4, 5)
     result = impact(load_graph(engine), "INNER")
+    assert impact(graph, "ONE")["cycle_members"] == ["one.cbl", "two.cbl"]
     assert result["direct"] == ["rec.cpy"] and result["transitive"] == [
         "driver.clle",
         "one.cbl",
