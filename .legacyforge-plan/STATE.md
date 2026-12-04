@@ -1,10 +1,11 @@
 # Estado operativo · 4 de diciembre de 2026
 
-- MVP técnico A0–A9 validado localmente. Último gate: [A9](../docs/progress/A9.md).
+- MVP técnico A0–A9 y ampliación E1 validados localmente. Última entrega verificada: [E1 · REST, UI, Docker y n8n](../docs/progress/E1.md).
 - Rama `feature/legacyforge`, base `ef9e3f6929a9a0aac47ee5836cb5040e715f3c76`. Nombre LegacyForge provisional.
-- Motor único SQLite/FTS5 con extra Chroma/ONNX. CLI y MCP stdio comparten recuperación local. Sin credenciales LLM para el recorrido probado.
+- Motor SQLite/FTS5 con extra Chroma/ONNX. CLI, MCP, REST y biblioteca web comparten catálogo y referencias. El webhook de n8n consulta REST con una clave lectora.
 - Distribución y cambios de licencia/visibilidad pendientes de autorización. Chroma tiene cuatro avisos abiertos. IBM i y CI remota sin ejecutar. Elegibilidad de candidatura sin verificar.
-- 28 pruebas aprobadas con pesos locales y prueba adicional desde wheel en entorno vacío. [Índice de evidencia](../docs/IMPLEMENTATION_STATUS.md).
+- E1: 35 pruebas aprobadas en 11,95 s con Edge y pesos ONNX locales. Ruff y lock verificados. En Compose se recuperó la cita tras recrear la API y tras reiniciar n8n. La prueba desmontó su pila y sus volúmenes.
+- Wheel 0.2.0 instalada y probada en un entorno vacío con y sin el extra web. SHA-256 de la wheel: `7ad94723e3e1c2d0b9ca3e549326fb179663bf9c96aae3a83ca390a06cccba31`. SHA-256 de la sdist: `0f175eba96d18875d8a75fe16ba4fcce79ac19de58197625abe01409c362ac83`. [Índice de evidencia](../docs/IMPLEMENTATION_STATUS.md).
 
 | Tarea | Estado | Evidencia o dependencia |
 |---|---|---|
@@ -18,7 +19,7 @@
 | A7 | DONE | [QA](../docs/progress/A7.md) |
 | A8 | DONE | [Empaquetado](../docs/progress/A8.md) |
 | A9 | DONE | [Gate y candidatura](../docs/progress/A9.md) |
-| E1 | EN CURSO | REST y UI verificadas. Compose conserva citas tras recrear la API. El webhook de n8n 2.49.9 autentica, devuelve citas y propaga 422. Activo: verificación final de instalación y persistencia. |
+| E1 | DONE | [Pruebas REST, navegador, Docker y n8n](../docs/progress/E1.md) · [Arranque y migración de clientes](../docs/WEB.md) |
 | E2 | BACKLOG | Proveedores LLM y observabilidad avanzada · A3 |
 | E3 | BACKLOG | Siete roles, dialectos, grafo y workflows ampliados · A6 |
 | E4 | BACKLOG | Distribución pública, plugin, PyPI y adopción · A9 + autorización |

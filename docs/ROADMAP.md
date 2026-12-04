@@ -12,5 +12,6 @@
 | A7 | A6 | Pruebas integradas, seguridad, evaluación y CI |
 | A8 | A7 | Instalación, documentación y revisión open source |
 | A9 | A8 | Gate verificable y evaluación de candidatura |
+| E1 | A3, A4 | [API, UI, Docker y webhook n8n validados en local](progress/E1.md) |
 
-E1 conserva API REST, UI, Docker y n8n. E2 conserva proveedores y observabilidad avanzada. E3 amplía dialectos, grafo y workflows. E4 contempla distribución, PyPI, plugin y adopción tras autorización. Los detalles normativos y dependencias permanecen en el [enrutador](../.legacyforge-plan/ROUTER.md). [Estado](IMPLEMENTATION_STATUS.md).
+E2 conserva proveedores y observabilidad avanzada. E3 amplía dialectos, grafo y workflows. E4 contempla distribución, PyPI, plugin y adopción tras autorización. Los detalles normativos y dependencias permanecen en el [enrutador](../.legacyforge-plan/ROUTER.md). [Estado](IMPLEMENTATION_STATUS.md).

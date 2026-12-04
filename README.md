@@ -22,7 +22,8 @@ POSTBATCH and UPDATEBAL use LEDGER directly. RUNPOST depends on it through POSTB
 
 - Retrieve text, exported source members, PDFs with text, Word paragraphs, workbook rows and CSV records. Every fragment carries a path, hash, version and location. The optional semantic extra supports local MiniLM ONNX embeddings, Chroma and hybrid ranking. Its distribution is blocked pending advisory review. [Knowledge engine](docs/KNOWLEDGE.md).
 - Trace supported literal CALL, COPY, embedded SQL and CL references. Dynamic and ambiguous targets retain their uncertainty. IBM i compilation and deployment require a separately authorized environment. [Platform assumptions](docs/IBM_I.md).
-- Reproduce the local tests and small labelled evaluation. The expanded API, UI, providers and additional dialect coverage remain on the roadmap. [Evidence](docs/IMPLEMENTATION_STATUS.md) · [Evaluation](docs/EVALUATION.md) · [Roadmap](docs/ROADMAP.md).
+- Open the local web library to upload a document, search it and follow a citation back to its source. Install the optional `web` extra for native use, or run the Docker Compose stack. Its optional n8n webhook searches with a read-only credential. [Setup, REST contract and migration](docs/WEB.md).
+- Reproduce the local tests and small labelled evaluation. Model providers and additional dialect coverage are tracked in the roadmap. [Evidence](docs/IMPLEMENTATION_STATUS.md) · [Evaluation](docs/EVALUATION.md) · [Roadmap](docs/ROADMAP.md).
 
 ## Project status
 

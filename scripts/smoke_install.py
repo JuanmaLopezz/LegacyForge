@@ -1,18 +1,60 @@
 """Run using the freshly installed wheel's interpreter, outside the source tree."""
 
+import argparse
 import asyncio
 import json
 import os
+import secrets
+import socket
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
+from urllib.error import URLError
+from urllib.request import Request, urlopen
 
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
 
-def smoke():
+def verify_web(exe, root, hit):
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", 0))
+        port = sock.getsockname()[1]
+    url = f"http://127.0.0.1:{port}"
+    env = {k: v for k, v in os.environ.items() if not k.startswith("LEGACYFORGE_")}
+    reader = secrets.token_urlsafe(40)
+    env.update(LEGACYFORGE_API_TOKEN=secrets.token_urlsafe(40), LEGACYFORGE_READ_TOKEN=reader)
+    proc = subprocess.Popen([exe, "--root", root, "serve", "--port", str(port)], cwd=root, env=env)
+    try:
+        deadline = time.monotonic() + 20
+        while time.monotonic() < deadline and proc.poll() is None:
+            try:
+                with urlopen(url + "/health", timeout=1) as response:
+                    assert json.load(response) == {"status": "ok"}
+                break
+            except URLError:
+                time.sleep(0.1)
+        else:
+            raise RuntimeError("installed web server did not start")
+        for path, marker in (("/", b"Biblioteca local"), ("/assets/app.js", b"/api/v1/")):
+            with urlopen(url + path, timeout=3) as response:
+                assert marker in response.read()
+        search = Request(
+            url + "/api/v1/search",
+            data=json.dumps({"query": "liquidación"}).encode(),
+            headers={"Authorization": "Bearer " + reader, "Content-Type": "application/json"},
+        )
+        with urlopen(search, timeout=3) as response:
+            assert json.load(response)[0] == hit
+        print("PASS installed serve command, bundled UI and citation shared with CLI and MCP")
+    finally:
+        proc.terminate()
+        proc.wait(timeout=10)
+
+
+def smoke(web=False):
     exe = Path(sys.executable).parent / ("legacyforge.exe" if os.name == "nt" else "legacyforge")
     with tempfile.TemporaryDirectory() as temp:
         base = Path(temp)
@@ -49,7 +91,11 @@ def smoke():
 
         asyncio.run(verify())
         print("PASS installed CLI, kit, FTS5, verified citation, graph, workflow and MCP session")
+        if web:
+            verify_web(exe, root, hit)
 
 
 if __name__ == "__main__":
-    smoke()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--web", action="store_true", help="also exercise the installed web extra")
+    smoke(parser.parse_args().web)

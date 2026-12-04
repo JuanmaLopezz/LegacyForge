@@ -4,6 +4,8 @@ La agencia declara uso interno. DocuSense carece de fichero de licencia en la re
 
 El barrido local de los 2, 1 y 15 commits accesibles buscó cabeceras de claves privadas, patrones de proveedores y secuencias de 16 dígitos en blobs de texto. Cero coincidencias para esos patrones. Falta revisión humana de datos identificativos, propiedad empresarial, adjuntos y dependencias antes de distribuir.
 
+La ampliación web para un operador local usa claves independientes de lectura y escritura. La API comprueba autorización antes de consultar el catálogo y fija el proyecto al arrancar. La UI presenta texto literal y limpia las consultas y la clave al cerrar sesión. La red de Compose mantiene API y n8n internos. El gateway publica loopback y n8n accede al motor con la clave lectora. Las subidas se guardan en la base de datos del proyecto, por lo que las copias del volumen también contienen los originales. [Pruebas E1](progress/E1.md).
+
 Prioridad alta: confinar rutas, limitar ficheros y descompresión, tratar texto recuperado como datos, separar espacios y excluir secretos de logs. DocuSense construye rutas de subida con el nombre recibido y usa innerHTML con resultados. askmydocs actualiza un registro JSON sin transacción. Mantener proveedores, tracing y ejecución remota fuera de la ruta local. Los ejercicios y tickets usan datos sintéticos.
 
 ## Revisión del paquete implementado
