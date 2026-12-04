@@ -4,6 +4,8 @@
 !uv.lock
 !README.md
 !README.es.md
+!docs/
+!docs/PYPI.md
 !AGENTS.md
 !CLAUDE.md
 !agents/

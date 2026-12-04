@@ -2,6 +2,8 @@
 
 [Estado vigente](../.legacyforge-plan/STATE.md) · [Alcance completo](ROADMAP.md)
 
+La revisión de cierre A0–E4 confirmó el uso local y mantuvo bloqueada la publicación. Se repitieron 58 pruebas, la instalación desde sdist, Twine y la integración real de Compose y n8n tras corregir el contexto Docker. [Pendientes de publicación](../.legacyforge-plan/STATE.md#pendientes-antes-de-publicar).
+
 - [A0 · Inventario y baseline](progress/A0.md)
 - [A1 · Paquete y contratos locales](progress/A1.md)
 - [A2 · Perfiles y plantillas IBM i](progress/A2.md)
