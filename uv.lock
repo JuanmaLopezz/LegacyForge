@@ -1259,10 +1259,11 @@ wheels = [
 
 [[package]]
 name = "legacyforge"
-version = "0.2.0"
+version = "0.3.0"
 source = { editable = "." }
 dependencies = [
     { name = "defusedxml" },
+    { name = "httpx" },
     { name = "mcp" },
     { name = "openpyxl" },
     { name = "pydantic" },
@@ -1293,6 +1294,7 @@ requires-dist = [
     { name = "chromadb", marker = "extra == 'semantic'", specifier = ">=1.1,<2" },
     { name = "defusedxml", specifier = ">=0.7,<1" },
     { name = "fastapi", marker = "extra == 'web'", specifier = ">=0.121,<1" },
+    { name = "httpx", specifier = ">=0.27,<1" },
     { name = "mcp", specifier = ">=1.12,<2" },
     { name = "numpy", marker = "extra == 'semantic'", specifier = ">=1.26,<3" },
     { name = "onnxruntime", marker = "extra == 'semantic'", specifier = ">=1.20,<2" },

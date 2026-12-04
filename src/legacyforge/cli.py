@@ -23,6 +23,15 @@ def parser():
     for name in ("init", "doctor", "status"):
         cmds.add_parser(name)
     cmds.add_parser("mcp").add_argument("--model", type=Path, help="trusted local encoder")
+    answer = cmds.add_parser("answer", help="generate a cited extract from local evidence")
+    answer.add_argument("query")
+    answer.add_argument("--provider", choices=["ollama", "openai", "anthropic"], required=True)
+    answer.add_argument("--model", required=True)
+    answer.add_argument(
+        "--allow-cloud", action="store_true", help="send query and excerpts to the selected API"
+    )
+    answer.add_argument("--context-bytes", type=int, default=8192)
+    answer.add_argument("--langfuse", action="store_true", help="send metrics to local Langfuse")
     serve = cmds.add_parser("serve", help="start the optional local web interface")
     serve.add_argument("--port", type=int, default=8765)
     serve.add_argument(
@@ -59,6 +68,10 @@ def parser():
 
 
 def run(args, engine):
+    if args.command == "answer":
+        from .generation import answer
+
+        return answer(engine, args)
     if args.command == "serve":
         if not 1 <= args.port <= 65535:
             raise InputError("port must be between 1 and 65535")

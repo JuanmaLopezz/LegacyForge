@@ -13,3 +13,4 @@
 - [A8 · Instalación limpia y preparación de distribución](progress/A8.md)
 - [A9 · Gate final, artefactos y candidatura](progress/A9.md)
 - [E1 · REST, biblioteca web, Docker y n8n](progress/E1.md)
+- [E2 · Generación con fuentes y métricas opcionales](progress/E2.md)
