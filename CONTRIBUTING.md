@@ -33,6 +33,10 @@ If changing canonical role profiles, regenerate adapters with `python scripts/sy
 
 Keep changes focused. Explain the problem, approach and limitations; add a regression test where applicable; include synthetic input, expected result and observed evidence. Update documentation when changing behavior. Do not bypass failing checks. Submit a pull request against main; maintainers review scope, correctness, tests and security before merging. AI-assisted contributions are welcome, but contributors are responsible for checking correctness, provenance and rights.
 
+## Privacy before committing
+
+Configure a public commit identity and your GitHub-provided noreply email in your local clone if you want to keep your personal email private. See the [privacy checklist](docs/PRIVACY.md). Review staged changes and filenames before every push. Do not rely on .gitignore alone: files already tracked or deliberately force-added can still be published.
+
 ## Rights, privacy and licensing
 
 By submitting a contribution, you confirm that you have the right to submit it under Apache License 2.0, as set out in [LICENSE](LICENSE), including Section 5. Preserve existing copyright and third-party notices. Do not submit employer/client code, real business data, credentials, private model files, proprietary documentation or material you cannot license. Use synthetic fixtures only. Do not copy external source code without documenting its origin and compatible license. No assignment of copyright is required.

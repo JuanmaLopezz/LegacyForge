@@ -8,7 +8,7 @@
 
 ## Final release gate
 
-1. Confirm all source rights, review proprietary or confidential material and any applicable third-party notices. The owner's authorization does not establish rights belonging to other parties.
+1. Follow the [privacy checklist](PRIVACY.md), check commit metadata and repository history, confirm all source rights, review proprietary or confidential material and any applicable third-party notices. The owner's authorization does not establish rights belonging to other parties.
 2. Repeat CI on the exact release commit, verify checksums and review the SBOM. Run real-model semantic and browser tests where available. Do not claim production IBM i validation without an authorized environment.
 3. Build from the reviewed checkout. Use a fresh dist directory to avoid mixing historical 0.4.1 files with 0.4.2 artifacts.
 

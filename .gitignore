@@ -48,3 +48,26 @@ dist/
 build/
 .legacyforge/
 workspaces/*/
+
+# Private local source imports, exports and runtime data
+private/
+private-data/
+customer-data/
+client-data/
+credentials/
+exports/
+*.local.yaml
+*.local.yml
+*.local.json
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+*.pfx
+*.kdbx
+*.bundle
