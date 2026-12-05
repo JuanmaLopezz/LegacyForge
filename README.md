@@ -14,6 +14,8 @@
 
 > **Development status:** a working local toolkit, validated on synthetic fixtures and documented integration tests. The source repository welcomes community contributions under Apache 2.0. Packaged releases remain blocked pending the remaining provenance, privacy and final release checks. This is not a production-certified IBM i compiler, runtime or deployment tool.
 
+**Help shape the future of AI-assisted COBOL engineering.** Whether you are a developer, functional analyst, technical analyst or IBM i specialist, your experience matters. [Contribute](#help-build-legacyforge) · [Share feedback or propose an improvement](https://github.com/JuanmaLopezz/LegacyForge/issues/new/choose) · [Star this repository](https://github.com/JuanmaLopezz/LegacyForge)
+
 ## What is LegacyForge?
 
 Enterprise legacy systems contain decades of business rules, shared copybooks, batch processes, database dependencies and operational documentation. Understanding the consequences of a small change can require navigating many source members and documents before writing a single line of code.
@@ -316,7 +318,7 @@ The development plan uses task-specific modules and persistent progress records 
 
 ### Current development line (0.4.2)
 
-The SQLite migration passed [GitHub Actions](https://github.com/JuanmaLopezz/LegacyForge/actions/runs/47510213073) on December 5, 2026: 58 tests passed, 3 skipped, 60 audited dependencies with no known vulnerabilities, wheel/sdist/plugin construction and license checks, and installed CLI/MCP smoke tests. These results belong to the migration commit; subsequent revisions have their own CI runs. See [release evidence](docs/progress/E5.md).
+The 0.4.2 release candidate passed [GitHub Actions](https://github.com/JuanmaLopezz/LegacyForge/actions/runs/47510553221) on December 5, 2026: 59 tests passed, 3 skipped, 60 external packages audited with no known vulnerabilities, and 395 reachable Git blobs scanned with no findings for the checked credential patterns. Strict Twine, wheel/sdist/plugin builds, license checks, Docker build and installed CLI/MCP smoke tests also passed. These checks are scoped to the tested revision and are not guarantees of security, confidentiality or production readiness. See [release evidence](docs/progress/E5.md).
 
 ### Historical 0.4.1 local evidence (December 4, 2026):
 
@@ -360,15 +362,27 @@ Use authorized source material, protect the local catalog and secrets, and revie
 
 The current goal is to build a useful community-driven toolkit for COBOL developers, analysts and IBM i engineers. Public source collaboration is welcome; production deployment and packaged release validation are ongoing.
 
-Next priorities include resolving dependency and distribution blockers, validating real model-driven workflows, expanding dialect fixtures and parser coverage, exercising remote CI and authorized IBM i test environments, and collecting reproducible community feedback.
+Next priorities include validating real model-driven workflows, expanding dialect fixtures and parser coverage, benchmarking semantic search at scale, maintaining remote CI, testing in authorized IBM i environments, completing release reviews and learning from community feedback.
 
 ### Help build LegacyForge
 
-COBOL developers, functional and technical analysts, IBM i administrators, testers and documentation contributors are welcome. You do not need to be an AI specialist. Start with a synthetic dialect example, a reproducible bug, a documentation improvement or a proposal drawn from your experience without sharing proprietary material.
+LegacyForge is an invitation to the COBOL community to build something useful together. Decades of knowledge accumulated by developers and analysts deserve to be preserved, shared and strengthened with modern tools. The project's direction should be informed by the people who work with legacy systems every day.
 
-- Browse [issues](https://github.com/JuanmaLopezz/LegacyForge/issues) and [good first issues](https://github.com/JuanmaLopezz/LegacyForge/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
-- Fork the repository, create a branch, and open a pull request using the contribution guide.
-- If you find the project useful, consider starring it on GitHub.
+**Everyone can contribute, even without writing code.**
+
+- ⭐ **Star the repository** if you find the idea valuable. It helps others discover the project.
+- **Share professional feedback:** tell us which recurring engineering problems matter most, what works, what is missing and how the toolkit could fit your daily workflow. [Open an issue](https://github.com/JuanmaLopezz/LegacyForge/issues/new/choose).
+- **Try the synthetic demo:** report reproducible results, installation difficulties or unexpected behavior. No cloud API key is required for basic FTS5 retrieval and static analysis.
+- **Contribute code, tests or documentation:** improve COBOL/CL/SQL coverage, agent profiles, workflows, examples, usability or translations. Explore [good first issues](https://github.com/JuanmaLopezz/LegacyForge/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or [fork the project](https://github.com/JuanmaLopezz/LegacyForge/fork) and submit a pull request.
+- **Spread the word:** share LegacyForge with colleagues and other COBOL or IBM i communities.
+
+### Contribution and responsible-use conditions
+
+Contribute only material you are entitled to share under Apache-2.0. Use synthetic, reproducible examples; never upload employer or customer source code, confidential documentation, credentials or real business or personal data. Preserve required third-party notices and verify AI-assisted contributions before submitting them. Contributions are reviewed before merging. Report potential vulnerabilities privately according to [SECURITY.md](SECURITY.md).
+
+LegacyForge is under active development and intended for a trusted local operator. The code is provided under the terms of Apache-2.0, without warranties. Review results before relying on them and do not treat them as production approval, regulatory certification or a substitute for testing on an authorized IBM i environment. Remaining provenance, privacy and external release checks are documented in [RELEASE.md](docs/RELEASE.md). The latest CI result does not certify every configuration.
+
+**Let's build a better engineering ecosystem for COBOL developers and analysts, together.**
 
 For development guidelines see [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [CHANGELOG.md](CHANGELOG.md) and [ROADMAP.md](docs/ROADMAP.md).
 

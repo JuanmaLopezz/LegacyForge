@@ -13,6 +13,8 @@
 
 > **Estado del proyecto:** herramienta local funcional, validada mediante fuentes sintéticas y pruebas de integración documentadas. El repositorio público recibe contribuciones bajo Apache 2.0. La publicación de paquetes sigue bloqueada por la revisión de procedencia, privacidad y comprobaciones finales de release. No es un compilador, entorno de ejecución ni sistema de despliegue certificado para IBM i.
 
+**Ayúdanos a construir el futuro de la ingeniería COBOL asistida por IA.** Tanto si eres programador, analista funcional, analista técnico o especialista IBM i, tu experiencia cuenta. [Colabora](#construyamos-legacyforge-entre-todos) · [Comparte tu opinión o propone una mejora](https://github.com/JuanmaLopezz/LegacyForge/issues/new/choose) · [Deja una estrella](https://github.com/JuanmaLopezz/LegacyForge)
+
 ## Qué es LegacyForge
 
 Los sistemas empresariales legacy acumulan décadas de reglas de negocio, COPYBOOKs compartidos, procesos batch, dependencias de base de datos y documentación operativa. Comprender el alcance de una modificación exige localizar el código afectado y las fuentes funcionales antes de implementar una solución.
@@ -280,7 +282,7 @@ El plan de desarrollo emplea módulos por tarea y registros persistentes para li
 
 ### Línea de desarrollo 0.4.2
 
-La migración a SQLite superó [GitHub Actions](https://github.com/JuanmaLopezz/LegacyForge/actions/runs/47510213073) el 5 de diciembre: 58 pruebas correctas, 3 omitidas, 60 dependencias auditadas sin avisos conocidos, construcción de wheel/sdist/plugin, comprobación de licencia e instalación aislada con CLI/MCP. Cada revisión posterior tiene su propia CI. [Evidencia de release](docs/progress/E5.md).
+El candidato 0.4.2 superó [GitHub Actions](https://github.com/JuanmaLopezz/LegacyForge/actions/runs/47510553221) el 5 de diciembre de 2026: 59 pruebas correctas, 3 omitidas, 60 paquetes externos auditados sin vulnerabilidades conocidas y 395 objetos Git escaneados sin coincidencias con los patrones de credenciales revisados. También superó Twine estricto, construcción de wheel/sdist/plugin, comprobaciones de licencia, construcción Docker e instalación aislada con CLI/MCP. Son resultados de la revisión probada, no garantías de seguridad, confidencialidad o preparación para producción. [Evidencia de release](docs/progress/E5.md).
 
 ### Evidencia histórica 0.4.1 (4 de diciembre de 2026):
 
@@ -314,11 +316,27 @@ LegacyForge está diseñado para un operador local de confianza, no para un serv
 
 La auditoría histórica registró cuatro avisos abiertos en ChromaDB 1.5.9. La línea de desarrollo actual lo sustituye por un índice vectorial transaccional SQLite. La búsqueda exacta recorre los vectores disponibles; no hay mediciones de escalabilidad. La migración superó auditoría y empaquetado remotos. Antes de distribuir quedan la revisión de procedencia y privacidad y las comprobaciones finales de los artefactos.
 
-Próximos objetivos: cerrar los bloqueos de publicación, validar workflows con modelos reales, ampliar cobertura de dialectos, mantener CI remota y ejecutar pruebas IBM i autorizadas y recoger contribuciones reproducibles de la comunidad.
+Próximos objetivos: validar workflows con modelos reales, ampliar cobertura de dialectos, medir la búsqueda semántica a escala, mantener CI remota, ejecutar pruebas IBM i autorizadas, completar las revisiones de publicación y aprender de las aportaciones de la comunidad.
 
 ### Construyamos LegacyForge entre todos
 
-Invitamos a programadores y analistas COBOL, profesionales IBM i, QA y documentalistas a proponer mejoras, ejemplos sintéticos, correcciones y documentación. No es necesario ser especialista en IA. Consulta las [issues](https://github.com/JuanmaLopezz/LegacyForge/issues), crea un fork y abre una pull request según la guía de contribución. Si te resulta interesante, puedes dejar una estrella en GitHub.
+LegacyForge es una invitación a la comunidad COBOL a construir algo útil entre todos. Décadas de conocimiento acumulado por programadores y analistas merecen conservarse, compartirse y potenciarse con las herramientas actuales. Queremos que la evolución del proyecto responda a las necesidades de quienes trabajan cada día con sistemas legacy.
+
+**Todo el mundo puede aportar, incluso sin escribir código.**
+
+- ⭐ **Deja una estrella en GitHub** si consideras interesante el proyecto. Ayuda a que otros profesionales lo descubran.
+- **Comparte tu experiencia y feedback:** cuéntanos qué problemas encuentras en tu trabajo diario, qué funciona, qué falta y qué mejoras te resultarían útiles. [Abre una issue](https://github.com/JuanmaLopezz/LegacyForge/issues/new/choose).
+- **Prueba la demo sintética:** comparte resultados reproducibles, dificultades de instalación o comportamientos inesperados. La búsqueda FTS5 y el análisis estático básico no necesitan claves API de IA.
+- **Aporta código, pruebas o documentación:** mejora la cobertura COBOL/CL/SQL, los perfiles de agentes, los workflows, ejemplos, usabilidad o traducciones. Consulta las [tareas para nuevos colaboradores](https://github.com/JuanmaLopezz/LegacyForge/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) o crea un [fork](https://github.com/JuanmaLopezz/LegacyForge/fork) y envía una pull request.
+- **Difunde el proyecto:** compártelo con compañeros y comunidades COBOL e IBM i.
+
+### Condiciones de colaboración y uso responsable
+
+Aporta únicamente material que tengas derecho a compartir bajo Apache-2.0. Utiliza ejemplos sintéticos y reproducibles; nunca subas código de empresas o clientes, documentación confidencial, credenciales ni datos empresariales o personales reales. Conserva los avisos exigidos de terceros y verifica las contribuciones asistidas por IA antes de enviarlas. Las aportaciones se revisan antes de integrarse. Comunica posibles vulnerabilidades en privado según [SECURITY.md](SECURITY.md).
+
+LegacyForge está en desarrollo activo y diseñado para un operador local de confianza. El código se ofrece bajo los términos de Apache-2.0, sin garantías. Revisa los resultados antes de utilizarlos: no constituyen una aprobación para producción, certificación normativa ni sustituyen las pruebas en un entorno IBM i autorizado. Las revisiones pendientes de procedencia, privacidad y publicación externa se documentan en [RELEASE.md](docs/RELEASE.md). El resultado de CI no certifica todas las configuraciones.
+
+**Construyamos juntos un mejor ecosistema de ingeniería para desarrolladores y analistas COBOL.**
 
 [Seguridad](docs/SECURITY_REVIEW.md) · [Política de seguridad](SECURITY.md) · [Release](docs/RELEASE.md) · [Roadmap](docs/ROADMAP.md) · [Contribuciones](CONTRIBUTING.md) · [Changelog](CHANGELOG.md).
 
