@@ -7,6 +7,7 @@ from legacyforge.knowledge import Knowledge
 from legacyforge.vectors import Encoder, Vectors
 from legacyforge.workspace import InputError, Workspace
 
+
 class FixtureEncoder:
     identity = "a" * 64
 
@@ -74,9 +75,7 @@ def test_legacy_index_requires_rebuild_and_persists(tmp_path):
     (tmp_path / "a.md").write_text("saldo", encoding="utf-8")
     engine.ingest("a.md")
     with engine.connect(write=True) as db:
-        db.execute(
-            "UPDATE vector_state SET model=?, synced=generation", (FixtureEncoder.identity,)
-        )
+        db.execute("UPDATE vector_state SET model=?, synced=generation", (FixtureEncoder.identity,))
     index = Vectors(engine, FixtureEncoder())
     with pytest.raises(InputError, match="requires rebuild"):
         index.search("saldo")
@@ -116,5 +115,7 @@ def test_duplicate_paths_and_empty_document_filter(tmp_path):
     assert index.rebuild() == 1
     docs = engine.documents()
     assert index.search("saldo")[0].reference.document.path == "a.md"
-    assert index.search("saldo", document_id=docs[1].document_id)[0].reference.document.path == "b.md"
+    assert (
+        index.search("saldo", document_id=docs[1].document_id)[0].reference.document.path == "b.md"
+    )
     assert index.search("saldo", document_id="missing") == []
