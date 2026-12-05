@@ -1,6 +1,16 @@
-# Estado operativo · 4 de diciembre de 2026
+# Estado operativo · 5 de diciembre de 2026
 
-> Actualización 5 de diciembre: el repositorio es público y contiene LICENSE Apache-2.0, NOTICE y guías de colaboración. La revisión de derechos de terceros, privacidad, seguridad y publicación de paquetes permanece pendiente. El registro siguiente conserva el estado histórico de la validación. Ver [estado comunitario](../docs/COMMUNITY.md).
+## Estado vigente (prevalece sobre el registro histórico)
+
+- Repositorio público LegacyForge, licencia Apache-2.0, rama principal main. Titular autoriza continuar preparación y colaboración sobre material que tiene derecho a licenciar.
+- E5 completado: migración ChromaDB a SQLite/ONNX, PR #5 y #6 fusionadas. Versión 0.4.2. [Evidencia](../docs/progress/E5.md).
+- CI: 59 pruebas aprobadas, 3 omitidas, 60 paquetes externos auditados sin avisos conocidos y 395 blobs escaneados sin coincidencias en patrones revisados. Twine, wheel/sdist, plugin ZIP, SBOM, Docker y CLI/MCP instalado validados.
+- Artefactos de revisión: [GitHub Actions](https://github.com/JuanmaLopezz/LegacyForge/actions/runs/47510553221/artifacts/15929185762). Issue #4 cerrada.
+- Siguiente: revisión humana de procedencia, privacidad y avisos de terceros; registro PyPI, publicación/marketplace y pruebas con pesos ONNX reales, navegador y entorno IBM i autorizado. No publicar automáticamente sin cerrar estas comprobaciones.
+
+## Registro histórico del 4 de diciembre de 2026
+
+El siguiente registro describe A0–E4 y el candidato 0.4.1, no el estado vigente de E5. [Estado comunitario](../docs/COMMUNITY.md).
 
 - MVP A0–A9 y ampliaciones E1–E4 validados localmente. Última entrega: [E4 · distribución para revisión local](../docs/progress/E4.md).
 - Rama `feature/legacyforge`, base `ef9e3f6929a9a0aac47ee5836cb5040e715f3c76`. Nombre LegacyForge provisional.
@@ -26,7 +36,7 @@
 | E3 | DONE | Wheel 0.4.0. 57 pruebas locales aprobadas en 14,45 s. Claude Code detectó 18 perfiles. Grafo CLI/MCP y tickets comprobados desde una instalación aislada. Doce casos de revisión y tres dialectos probados con fuentes sintéticas. Compilación y ejecución fuera del gate comprobado. [Evidencia y límites](../docs/progress/E3.md) |
 | E4 | LOCAL VALIDADO · PUBLICACIÓN PENDIENTE | 0.4.1: wheel y sdist aceptadas por Twine estricto, instalación vía índice HTTP de loopback, plugin con 18 perfiles y MCP conectado, SBOM CycloneDX de 102 componentes y 58 pruebas locales. Pendientes: derechos, licencia, atribución, avisos Chroma, nombre y publicación en registros, Scorecard externo, adopción y candidatura. [Evidencia y hashes](../docs/progress/E4.md) |
 
-## Pendientes antes de publicar
+## Pendientes históricos antes de publicar 0.4.1
 
 | Estado | Requisito pendiente | Evidencia y criterio de cierre |
 |---|---|---|

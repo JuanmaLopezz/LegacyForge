@@ -1,13 +1,36 @@
-# Revisión previa a distribución de paquetes
+# Release checklist / Publicación de paquetes
 
-**Actualización 5 de diciembre de 2026:** el repositorio público incorpora Apache-2.0 para el material que sus licenciantes tienen derecho a licenciar. La colaboración pública está habilitada mediante la guía y plantillas. La publicación de paquetes y la validación productiva siguen siendo decisiones separadas. [Estado comunitario](COMMUNITY.md).
+**Current development line: 0.4.2.** Source collaboration is open under Apache-2.0 for material the licensors have rights to license. The previous ChromaDB dependency blocker is resolved. See [E5](progress/E5.md) and [community status](COMMUNITY.md).
 
-1. Completar la revisión humana de titularidad, historial, documentación, perfiles y privacidad. Confirmar derechos sobre todo el material y retirar o sustituir cualquier componente no autorizado.
-2. Revisar procedencia en MIGRATION.md, inventario de dependencias y avisos exigidos por cada licencia de terceros. LICENSE y NOTICE recogen la decisión de licencia del proyecto, no sustituyen esa revisión.
-3. Ejecutar `uv audit --locked`, revisar avisos y verificar la eliminación de ChromaDB y el resto de avisos del nuevo lock. Exportar inventario con `uv export --locked --format cyclonedx1.5 --all-extras --no-dev -o dist/sbom.cdx.json`.
-4. Construir con `uv build`, verificar inclusión de LICENSE y NOTICE, inspeccionar wheel/sdist, instalar en aislamiento y repetir demo, MCP y exclusión de secretos, tickets, caches, pesos y datos reales.
-5. Repetir Twine estricto, índice Python local y validación del plugin, incluyendo sus avisos de licencia. Comprobar nombre y titularidad de PyPI antes de autorizar una subida. Ejecutar CI remota y OpenSSF Scorecard. [Evidencia E4](progress/E4.md).
+## Verified build
 
-El candidato histórico 0.4.1 queda bloqueado por los avisos de ChromaDB. El candidato de migración mantiene el extra semántico con SQLite y ONNX, sin ChromaDB. Antes de publicar exige verificar el lock, generar SBOM y artefactos nuevos, repetir pruebas y completar los pasos anteriores. [Revisión de seguridad](SECURITY_REVIEW.md).
+[CI run 47510553221](https://github.com/JuanmaLopezz/LegacyForge/actions/runs/47510553221) passed 59 tests (3 skipped), the full locked dependency audit, a redacted history scan, strict Twine, package license checks, isolated CLI/MCP smoke and Docker build. The [artifact](https://github.com/JuanmaLopezz/LegacyForge/actions/runs/47510553221/artifacts/15929185762) contains the wheel, source distribution, Claude Code plugin ZIP, CycloneDX SBOM and SHA256SUMS. Review artifacts expire after 30 days and are not published package releases.
 
-La consulta pública del nombre provisional legacyforge devolvió HTTP 404 el 4 de diciembre de 2026. La disponibilidad definitiva y la autorización de cada canal de distribución siguen pendientes.
+## Final release gate
+
+1. Confirm all source rights, review proprietary or confidential material and any applicable third-party notices. The owner's authorization does not establish rights belonging to other parties.
+2. Repeat CI on the exact release commit, verify checksums and review the SBOM. Run real-model semantic and browser tests where available. Do not claim production IBM i validation without an authorized environment.
+3. Build from the reviewed checkout. Use a fresh dist directory to avoid mixing historical 0.4.1 files with 0.4.2 artifacts.
+
+```powershell
+uv sync --locked --extra web --extra semantic
+uv run python scripts/check_release_hygiene.py
+uv run pytest -q
+uv audit --locked
+uv build --out-dir dist
+uvx --from twine==7.0.0 twine check --strict dist/legacyforge-0.4.2-py3-none-any.whl dist/legacyforge-0.4.2.tar.gz
+uv run python scripts/build_plugin.py
+uv export --locked --format cyclonedx1.5 --all-extras --no-dev -o dist/sbom.cdx.json
+```
+
+The Python and Claude Code artifacts include Apache license and notices. Model weights are not bundled. Validate their own licenses before redistribution.
+
+## GitHub Releases and PyPI
+
+After completing the release gate, the maintainer may create a GitHub Release from the exact reviewed main commit using tag v0.4.2, and attach the verified artifacts. Do not re-upload old 0.4.1 packages.
+
+The PyPI name must be confirmed at publication time. A PyPI account with two-factor authentication and rights to the package name is required. Prefer [Trusted Publishing](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/) with a dedicated protected GitHub environment and an explicit publish workflow; alternatively, upload only the validated wheel and sdist using Twine with a securely entered PyPI token. Do not put credentials in the repository. No publisher account or deployment workflow has been configured by this change.
+
+## Claude Code plugin
+
+The verified build includes the installable ZIP. Extract it locally, install the matching wheel in an environment on PATH, set LEGACYFORGE_PROJECT_ROOT to an authorized absolute directory, and run `claude --plugin-dir <extracted-directory>`. See [E4](progress/E4.md) for the prior client smoke procedure. The 0.4.2 ZIP has been built and inspected, not yet tested with the real Claude Code client. Public marketplace submission is separate and has not been performed.
