@@ -6,7 +6,7 @@ Revisar origen, commits y licencia de código y dependencias; conservar atribuci
 ## O2. Entregables
 README principal inglés y README.es.md, quickstart reproducible, arquitectura, instalación MCP/Claude Code/Codex, ejemplos sintéticos, guía desarrollo/contribución, código de conducta, SECURITY.md, templates issues/PR, CHANGELOG, roadmap público propuesto, guía de release, metadatos pyproject/PyPI, evaluación de plugin Claude Code según mecanismo oficial vigente, SBOM y evaluación OpenSSF Scorecard si viable. Diferenciar funciones implementadas, experimentales y pendientes. Priorizar docs breves, punteros y ejemplos funcionales.
 
-Preparar paquete y release local, validar distribución y exclusiones; no publicar en PyPI, marketplaces, registros, GitHub releases ni cambiar visibilidad sin permiso. Distribución plugin opcional con validación real de esquema. No confundir Scorecard (prácticas de seguridad) con Criticality Score (impacto). No sugerir que pasar uno implica elegibilidad.
+Preparar paquete y release local, validar distribución y exclusiones; no publicar en PyPI, marketplaces, registros, GitHub releases ni cambiar visibilidad sin permiso. Distribución plugin opcional con validación real de esquema. No confundir Scorecard (prácticas de seguridad) con Criticality Score (impacto). No interpretar ninguna de estas métricas como prueba de adopción real.
 
 ## O3. Adopción (E4, posterior a autorización)
 Documentar problema IBM i y beneficios medibles, tutorial y caso sintético, difusión en comunidades COBOL/IBM i, feedback y contribuciones auténticas; responder issues y mantener releases. No comprar ni fabricar estrellas, PR, forks, dependientes, descargas o usuarios. No enviar campañas ni publicar sin autorización.

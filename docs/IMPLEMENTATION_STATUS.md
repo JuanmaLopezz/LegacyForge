@@ -15,7 +15,7 @@ La revisión de cierre A0–E4 confirmó el uso local y mantuvo bloqueada la pub
 - [A6 · Workflow de impacto y diseño](progress/A6.md)
 - [A7 · QA integrada y auditoría de dependencias](progress/A7.md)
 - [A8 · Instalación limpia y preparación de distribución](progress/A8.md)
-- [A9 · Gate final, artefactos y candidatura](progress/A9.md)
+- [A9 · Gate final y artefactos](progress/A9.md)
 - [E1 · REST, biblioteca web, Docker y n8n](progress/E1.md)
 - [E2 · Generación con fuentes y métricas opcionales](progress/E2.md)
 - [E3 · Roles, dialectos y tickets de revisión](progress/E3.md)

@@ -13,7 +13,7 @@
 | A6 | Workflow vertical de impacto/diseño, validaciones y evidencias | M03 § W; M05 § T; M06; M01 § C2–C3 | A4, A5 |
 | A7 | QA integrada, CI, evaluación y seguridad | M08; M07 | A6 |
 | A8 | Documentación, paquete instalable, revisión open source | M10; M08 § Q4 | A7 |
-| A9 | Gate final y candidatura verificable | M11; M12 | A8 |
+| A9 | Gate final y evidencia de impacto | M11; M12 | A8 |
 | E1 | API REST completa, UI, Docker y n8n | M09; M04; M07 § S2 | A3, A4 |
 | E2 | Proveedores LLM y observabilidad avanzada | M09 § P; M04 § K5; M07 § S2 | A3 |
 | E3 | Análisis de dialectos, grafo y workflows ampliados | M06; M03 | A6 |
@@ -27,7 +27,7 @@
 - Cambio de contrato: M01 y módulos consumidores directamente afectados.
 - Cambio de UI/API/proveedor: M09 + M07 § S2; M04/M05 solo si se afecta el contrato.
 - Licencia, filtración, titularidad: M07 § S1 + M10 § O1; parar publicación.
-- Publicación, elegibilidad, métricas: M10 + M11; nunca alterar métricas.
+- Publicación, participación comunitaria y métricas: M10 + M11; nunca alterar métricas.
 
 ## Regla de continuación
 A2, A3 y A5 son paralelizables después de A1 si sus escrituras son disjuntas; por defecto trabajar secuencialmente. Toda tarea marcada DONE requiere evidencia y gate superado. No conviertas una ampliación E en requisito de MVP salvo dependencia demostrada; conserva todas las E pendientes en el backlog. Si una tarea está bloqueada, documenta y toma otra desbloqueada. No declares A9 cerrado con gates sin evidencia.

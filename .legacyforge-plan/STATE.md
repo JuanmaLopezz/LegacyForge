@@ -30,11 +30,11 @@ El siguiente registro describe A0–E4 y el candidato 0.4.1, no el estado vigent
 | A6 | DONE | [Workflow](../docs/progress/A6.md) |
 | A7 | DONE | [QA](../docs/progress/A7.md) |
 | A8 | DONE | [Empaquetado](../docs/progress/A8.md) |
-| A9 | DONE | [Gate y candidatura](../docs/progress/A9.md) |
+| A9 | DONE | [Gate final](../docs/progress/A9.md) |
 | E1 | DONE | [Pruebas REST, navegador, Docker y n8n](../docs/progress/E1.md) · [Arranque y migración de clientes](../docs/WEB.md) |
 | E2 | DONE | Wheel 0.3.0. Suite local: 40 pruebas aprobadas en 13,40 s, incluidas cinco de E2 repetidas desde la wheel en aislamiento. Contratos Ollama, OpenAI y Anthropic con servidores simulados en loopback. Langfuse con transporte en memoria. Sin envíos externos. Inferencia con pesos generativos y recepción en una instancia real de Langfuse pendientes de disponibilidad local. [Evidencia](../docs/progress/E2.md) |
 | E3 | DONE | Wheel 0.4.0. 57 pruebas locales aprobadas en 14,45 s. Claude Code detectó 18 perfiles. Grafo CLI/MCP y tickets comprobados desde una instalación aislada. Doce casos de revisión y tres dialectos probados con fuentes sintéticas. Compilación y ejecución fuera del gate comprobado. [Evidencia y límites](../docs/progress/E3.md) |
-| E4 | LOCAL VALIDADO · PUBLICACIÓN PENDIENTE | 0.4.1: wheel y sdist aceptadas por Twine estricto, instalación vía índice HTTP de loopback, plugin con 18 perfiles y MCP conectado, SBOM CycloneDX de 102 componentes y 58 pruebas locales. Pendientes: derechos, licencia, atribución, avisos Chroma, nombre y publicación en registros, Scorecard externo, adopción y candidatura. [Evidencia y hashes](../docs/progress/E4.md) |
+| E4 | LOCAL VALIDADO · PUBLICACIÓN PENDIENTE | 0.4.1: wheel y sdist aceptadas por Twine estricto, instalación vía índice HTTP de loopback, plugin con 18 perfiles y MCP conectado, SBOM CycloneDX de 102 componentes y 58 pruebas locales. Pendientes: derechos, licencia, atribución, avisos Chroma, nombre y publicación en registros, Scorecard externo, adopción. [Evidencia y hashes](../docs/progress/E4.md) |
 
 ## Pendientes históricos antes de publicar 0.4.1
 
@@ -44,7 +44,7 @@ El siguiente registro describe A0–E4 y el candidato 0.4.1, no el estado vigent
 | BLOCKED | Titularidad, licencia y privacidad | El titular debe confirmar derechos del código, perfiles, documentación y material derivado de los repositorios auxiliares, decidir licencia y atribución, completar avisos de terceros y revisar datos internos e historial antes de distribuir. [Procedencia](../docs/MIGRATION.md) · [Revisión de release](../docs/RELEASE.md). |
 | BLOCKED | Autorización y registros | Visibilidad, PyPI, GitHub Releases y marketplace requieren autorización. La consulta pública del nombre provisional `legacyforge` en PyPI devolvió HTTP 404. La comprobación definitiva del nombre y de la cuenta responsable sigue pendiente. |
 | NOT_RUN | Entornos y validaciones externas | CI remota, compilación COBOL y ejecución IBM i. En E2 siguen pendientes la inferencia real y una instancia real de Langfuse. En E3 falta ejecutar agentes con un modelo. El alcance publicado debe reflejar esas limitaciones. |
-| NOT_RUN | Adopción y candidatura | Scorecard externo, adopción verificable y elegibilidad personal. El dossier existe y su revisión es independiente de la capacidad técnica local. [Dossier](../docs/OPEN_SOURCE_IMPACT.md). |
+| NOT_RUN | Adopción comunitaria | Scorecard externo y adopción verificable. La medición de adopción es independiente de la capacidad técnica local. [Impacto](../docs/OPEN_SOURCE_IMPACT.md). |
 
 La sdist revisada está en `dist/revision-final/`. SHA-256 `2081a7838d4f6cf352d5c30995b7d8b1391d00086c1f941f49fa471df411530f`. Los hashes originales de E4 se conservan en su evidencia histórica.
 

@@ -1,6 +1,6 @@
 # Trazabilidad del prompt maestro anterior — consulta excepcional
 
-Esta matriz conserva el alcance semántico de las 18 secciones, evitando almacenar un megaprompt duplicado. Se han añadido protocolo de carga, estado y delegación; el nombre LegacyForge sigue siendo provisional. La ejecución se divide en MVP vertical y backlog: no se eliminan requisitos por no pertenecer al MVP.
+Esta matriz documenta el alcance vigente del plan modular y su organización en 18 áreas, evitando almacenar un megaprompt duplicado. Se han añadido protocolo de carga, estado y delegación; el nombre LegacyForge sigue siendo provisional. La ejecución se divide en MVP vertical y backlog: no se eliminan requisitos por no pertenecer al MVP.
 
 | Sección original | Nuevo destino |
 |---|---|
@@ -19,7 +19,7 @@ Esta matriz conserva el alcance semántico de las 18 secciones, evitando almacen
 | 13 UX | M05 CLI; M09 E1 |
 | 14 Calidad y pruebas | M08 |
 | 15 Open source | M10; M07 S1 |
-| 16 Claude for Open Source | M11 |
+| 16 Impacto y participación comunitaria | M11 |
 | 17 Plan implementación | ROUTER; STATE; M00; templates/TASK |
 | 18 Criterios finalización | M12; gates de cada módulo |
 

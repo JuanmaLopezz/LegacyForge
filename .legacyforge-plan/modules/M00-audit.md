@@ -16,7 +16,7 @@
 - Agencia: 11 perfiles Markdown, CLAUDE.md, config YAML, guías y plantillas, sin tests/CI visibles en árbol consultado; README indica uso interno. QA mezcla conceptos z/OS con IBM i. Checklist de seguridad confunde protección de PAN con restricciones de CVV/PIN.
 - DocuSense: FastAPI, SQLite, ChromaDB, embeddings multilingües, PDF/Excel/CSV/Word, n8n y HTML integrado. Deduplica por nombre; revisar rutas de uploads y `innerHTML`, borrado y citas.
 - AskMyDocs: FastAPI/Pydantic, LangChain, ChromaDB, Streamlit, Docker, LangFuse, tests; registro JSON no transaccional, modelo fijado, fuentes recuperadas no equivalen a citas utilizadas, lectura TXT puede perder caracteres. README declara MIT pero no se observó LICENSE; validar.
-- Datos históricos vistos: 0 estrellas/forks en los tres; repos COBOL privado, los otros públicos. No asumir vigencia ni elegibilidad.
+- Datos históricos vistos: 0 estrellas/forks en los tres; repos COBOL privado, los otros públicos. No asumir que estas cifras históricas siguen vigentes.
 
 ## Gate A0
 Inventario y baseline reales, mapa de migración y riesgos priorizados; rutas y referencias verificadas; blockers de acceso/titularidad explícitos. A1 puede avanzar en arquitectura limpia si una migración concreta queda bloqueada, sin fingir paridad. No finalizar el objetivo aquí.
