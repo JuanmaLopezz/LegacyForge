@@ -350,6 +350,8 @@ Optional browser and semantic tests require their documented prerequisites. See 
 
 ## 12. Security and responsible use
 
+**Fictional examples:** Bank names, IBM i libraries, programs, database objects, tickets and operational scenarios used in this project's examples are fictional or synthetic. Historical references to internal use, teams and approval processes describe illustrative development scenarios and do not refer to an actual employer, customer or corporate environment.
+
 LegacyForge is designed for a trusted local operator, not an internet-facing multi-tenant service. It confines project paths, uses explicit write operations, separates reader/writer credentials and treats retrieved content as data rather than executable instructions. No IBM i production execution or deployment is provided.
 
 Use authorized source material, protect the local catalog and secrets, and review generated designs and code before use. Backups may contain original documents. Logical deletion is not forensic erasure. Local controls do not establish regulatory compliance.

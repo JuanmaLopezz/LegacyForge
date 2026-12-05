@@ -312,6 +312,8 @@ Las pruebas opcionales de navegador y semántica requieren sus prerrequisitos do
 
 ## 12. Seguridad, hoja de ruta y licencia
 
+**Ejemplos ficticios:** Los nombres de entidades bancarias, bibliotecas IBM i, programas, objetos de base de datos, tickets y escenarios operativos utilizados en los ejemplos del proyecto son ficticios o sintéticos. Las referencias históricas a uso interno, equipos y procesos de aprobación describen escenarios ilustrativos de desarrollo y no hacen referencia a ninguna empresa, cliente o entorno corporativo real.
+
 LegacyForge está diseñado para un operador local de confianza, no para un servicio multiusuario expuesto a Internet. Delimita rutas, separa credenciales, exige operaciones de escritura explícitas y trata las fuentes recuperadas como datos. No realiza despliegues ni ejecuciones en producción IBM i. Las copias del catálogo pueden incluir documentos originales; el borrado lógico no es borrado forense. Los controles locales no acreditan cumplimiento normativo.
 
 La auditoría histórica registró cuatro avisos abiertos en ChromaDB 1.5.9. La línea de desarrollo actual lo sustituye por un índice vectorial transaccional SQLite. La búsqueda exacta recorre los vectores disponibles; no hay mediciones de escalabilidad. La migración superó auditoría y empaquetado remotos. Antes de distribuir quedan la revisión de procedencia y privacidad y las comprobaciones finales de los artefactos.
