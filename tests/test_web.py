@@ -149,3 +149,30 @@ def test_rest_semantic_search(tmp_path):
                 json={"query": "bank account balance", "strategy": strategy},
             )
             assert result.json()[0]["reference"]["document"] == doc
+
+
+def test_rest_semantic_with_fixture_encoder(tmp_path):
+    from legacyforge.vectors import Vectors
+
+    class FixtureEncoder:
+        identity = "rest-fixture-v1"
+
+        def encode(self, texts):
+            return [[1.0, 0.0] if "saldo" in text else [0.0, 1.0] for text in texts]
+
+    engine = Knowledge(Workspace(tmp_path, "semantic"))
+    index = Vectors(engine, FixtureEncoder())
+    with TestClient(
+        create_app(engine, WRITE, READ, vectors=index), base_url="http://localhost"
+    ) as app:
+        doc = put(app, "bank.md", b"saldo").json()
+        put(app, "recipe.md", b"pan")
+        assert index.rebuild() == 2
+        for strategy in ("semantic", "hybrid"):
+            response = app.post(
+                BASE + "/search",
+                headers=READER,
+                json={"query": "saldo", "strategy": strategy},
+            )
+            assert response.status_code == 200
+            assert response.json()[0]["reference"]["document"] == doc

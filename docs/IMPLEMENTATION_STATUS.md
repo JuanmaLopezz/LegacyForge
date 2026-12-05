@@ -1,6 +1,6 @@
 # Evidencias de implementación
 
-> Actualización 2026-12-05: la licencia y colaboración pública se han preparado después del cierre técnico A0–E4. Ver [estado comunitario](COMMUNITY.md). Los informes históricos no se han reescrito y la publicación de paquetes continúa bloqueada.
+> Actualización 2026-12-05: Apache-2.0 y colaboración pública habilitados; la migración de ChromaDB a SQLite ha pasado CI remota y se ha integrado en main. [E5: evidencia](progress/E5.md). Los informes anteriores son históricos. Publicación de paquetes pendiente de revisión final.
 
 [Estado vigente](../.legacyforge-plan/STATE.md) · [Alcance completo](ROADMAP.md)
 
@@ -20,3 +20,5 @@ La revisión de cierre A0–E4 confirmó el uso local y mantuvo bloqueada la pub
 - [E2 · Generación con fuentes y métricas opcionales](progress/E2.md)
 - [E3 · Roles, dialectos y tickets de revisión](progress/E3.md)
 - [E4 · Distribución para revisión local](progress/E4.md)
+
+- [E5 · SQLite, CI y preparación comunitaria](progress/E5.md)

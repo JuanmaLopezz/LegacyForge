@@ -4,7 +4,7 @@
 
 [Español](README.es.md) · [Architecture](docs/ARCHITECTURE.md) · [Implementation evidence](docs/IMPLEMENTATION_STATUS.md) · [Roadmap](docs/ROADMAP.md)
 
-![Version](https://img.shields.io/badge/version-0.4.1-blue)
+![Version](https://img.shields.io/badge/version-0.4.2-blue)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-blue)
 ![Platform](https://img.shields.io/badge/platform-IBM%20i-555)
 ![MCP](https://img.shields.io/badge/MCP-read--only-555)
@@ -12,7 +12,7 @@
 [![CI](https://github.com/JuanmaLopezz/LegacyForge/actions/workflows/ci.yml/badge.svg)](https://github.com/JuanmaLopezz/LegacyForge/actions/workflows/ci.yml)
 ![Status](https://img.shields.io/badge/status-early%20development-orange)
 
-> **Development status:** a working local toolkit, validated on synthetic fixtures and documented integration tests. The source repository welcomes community contributions under Apache 2.0. Packaged releases remain blocked pending the remaining provenance, privacy and fresh dependency and regression reviews. This is not a production-certified IBM i compiler, runtime or deployment tool.
+> **Development status:** a working local toolkit, validated on synthetic fixtures and documented integration tests. The source repository welcomes community contributions under Apache 2.0. Packaged releases remain blocked pending the remaining provenance, privacy and final release checks. This is not a production-certified IBM i compiler, runtime or deployment tool.
 
 ## What is LegacyForge?
 
@@ -125,7 +125,7 @@ Every retrieved fragment carries document identity, content hash, revision and l
 
 The semantic index is rebuilt after catalog changes; model changes require rebuilding. Old XLS, OCR and visual interpretation are not supported. XLSX uses cached formula values. Exported EBCDIC text requires an appropriate encoding.
 
-**Semantic backend migration:** this candidate removes ChromaDB and uses SQLite exact cosine ranking. Rebuild with the same trusted model directory after upgrading. Default FTS5 remains available without models. Packaged release remains subject to fresh tests and dependency audit. See [knowledge engine](docs/KNOWLEDGE.md) and [security review](docs/SECURITY_REVIEW.md).
+**Semantic backend migration (0.4.2):** LegacyForge removes ChromaDB and uses SQLite exact cosine ranking. Rebuild with the same trusted model directory after upgrading. Default FTS5 remains available without models. The SQLite migration passed remote CI; see the release evidence below. See [knowledge engine](docs/KNOWLEDGE.md) and [security review](docs/SECURITY_REVIEW.md).
 
 ## 3. COBOL and IBM i source intelligence
 
@@ -314,7 +314,11 @@ The development plan uses task-specific modules and persistent progress records 
 
 ## 11. Validation and project maturity
 
-Version 0.4.1 has recorded the following local evidence as of December 4, 2026:
+### Current development line (0.4.2)
+
+The SQLite migration passed [GitHub Actions](https://github.com/JuanmaLopezz/LegacyForge/actions/runs/47510213073) on December 5, 2026: 58 tests passed, 3 skipped, 60 audited dependencies with no known vulnerabilities, wheel/sdist/plugin construction and license checks, and installed CLI/MCP smoke tests. These results belong to the migration commit; subsequent revisions have their own CI runs. See [release evidence](docs/progress/E5.md).
+
+### Historical 0.4.1 local evidence (December 4, 2026):
 
 | Check | Recorded result |
 |---|---|
@@ -328,7 +332,7 @@ Version 0.4.1 has recorded the following local evidence as of December 4, 2026:
 | Synthetic evaluation | 4/4 expected citations and dependency edges in the original corpus |
 | Dependency inventory | CycloneDX SBOM with 102 components |
 
-These are reported repository test results, not independent certification or production adoption metrics. Remote CI, real generative-model execution of the agent team, real Langfuse ingestion, GnuCOBOL compilation and IBM i compilation/runtime validation remain outstanding.
+These are reported repository test results, not independent certification or production adoption metrics. Real generative-model execution of the agent team, real Langfuse ingestion, GnuCOBOL compilation and IBM i compilation/runtime validation remain outstanding.
 
 Reproduce the core tests:
 
@@ -348,7 +352,7 @@ LegacyForge is designed for a trusted local operator, not an internet-facing mul
 
 Use authorized source material, protect the local catalog and secrets, and review generated designs and code before use. Backups may contain original documents. Logical deletion is not forensic erasure. Local controls do not establish regulatory compliance.
 
-**Release status:** the historical audit found four advisories in ChromaDB 1.5.9. This candidate replaces ChromaDB with a transactional SQLite vector index, preserving local semantic and hybrid retrieval. Its exact search scans the available vectors; performance on large corpora has not been benchmarked. Fresh full dependency audit, packaging and regression checks, provenance and privacy review remain required before release.
+**Release status:** the historical audit found four advisories in ChromaDB 1.5.9. The current development line replaces ChromaDB with a transactional SQLite vector index, preserving local semantic and hybrid retrieval. Its exact search scans the available vectors; performance on large corpora has not been benchmarked. The migration's full lock audit and packaging checks passed. Provenance/privacy review and validation of final release artifacts remain required.
 
 [Security review](docs/SECURITY_REVIEW.md) · [Security policy](SECURITY.md) · [Release checklist](docs/RELEASE.md)
 
@@ -370,6 +374,6 @@ For development guidelines see [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_COND
 
 ## License and availability
 
-LegacyForge's original material is licensed under [Apache License 2.0](LICENSE), to the extent of the rights held by its licensors. See [NOTICE](NOTICE) for attribution and third-party rights. Dependencies retain their own licenses. Remaining provenance and privacy checks are tracked in the [release checklist](docs/RELEASE.md); no rights in employer-owned or other third-party material are granted by this license. The Python and Claude Code artifacts are prepared for local review, not published on PyPI or a plugin marketplace.
+LegacyForge's original material is licensed under [Apache License 2.0](LICENSE), to the extent of the rights held by its licensors. See [NOTICE](NOTICE) for attribution and third-party rights. Dependencies retain their own licenses. Remaining provenance and privacy checks are tracked in the [release checklist](docs/RELEASE.md); no rights in employer-owned or other third-party material are granted by this license. CI builds review artifacts under the repository's [Actions](https://github.com/JuanmaLopezz/LegacyForge/actions) tab when all checks pass. No package is published on PyPI or a plugin marketplace.
 
 LegacyForge is an independent project. IBM i, Claude Code, Codex and other named technologies belong to their respective owners; no affiliation or endorsement is implied.

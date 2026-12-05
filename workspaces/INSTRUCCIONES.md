@@ -1,30 +1,5 @@
-# Área de trabajo — Requerimientos y Tickets
+# Área de trabajo — Tickets IBM i
 
-Cada requerimiento o ticket debe tener su propio subdirectorio aquí.
+Cada ticket tiene su propio directorio en `workspaces/<clave-del-proyecto>/<ID_TICKET>/`. El comando `legacyforge review` o `legacyforge workflow` genera artefactos de evidencia, manifiesto, diseño y estado de revisión. Consulta [README](../README.es.md) y [casos de revisión](../docs/progress/E3.md).
 
-## Estructura por ticket
-
-```
-workspaces/
-└── TK-001-nombre-requerimiento/
-    ├── especificacion_tecnica.md    # Entregable del [ANALISTA PROGRAMADOR]
-    ├── cobol/
-    │   └── PROG001.cbl              # Entregable del [PROGRAMADOR BATCH/CICS]
-    ├── jcl/
-    │   └── PROG001.jcl
-    ├── sql/
-    │   └── PROG001_db2.sql          # Entregable del [PROGRAMADOR DB2]
-    ├── copybooks/
-    │   └── PROG001CPY.cpy
-    ├── docs/
-    │   ├── plan_pruebas.md          # Entregable del [QA]
-    │   ├── informe_estandares.md    # Entregable del [ESTÁNDARES]
-    │   ├── informe_seguridad.md     # Entregable del [SEGURIDAD]
-    │   └── runbook.md               # Entregable del [DOCUMENTALISTA]
-    └── release_notes.md             # Entregable del [SCM]
-```
-
-## Cómo crear un nuevo workspace
-
-Pide al [LÍDER TÉCNICO] que inicie el análisis y los entregables
-se irán guardando en `workspaces/<ID_TICKET>/` conforme avance el flujo.
+Usa fuentes sintéticas para ejemplos de la comunidad. Los cambios COBOL, CL/CLLE, SQL, COPYBOOK y DDS y las pruebas deben estar vinculados al ticket. No guardes datos reales, credenciales ni código de clientes en Git. La ejecución en IBM i y la aprobación humana son independientes del diseño.

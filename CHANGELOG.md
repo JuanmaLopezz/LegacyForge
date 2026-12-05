@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased · Community and semantic backend candidate
+## 0.4.2 · Community and SQLite development line
 
-Adds Apache-2.0 community contribution infrastructure and proposes replacing ChromaDB with a transactional SQLite cosine index while retaining ONNX, semantic and hybrid search. Adds vector migration/rollback tests and license packaging checks. Fresh CI and release validation required.
+Adds Apache-2.0 community contribution infrastructure and replaces ChromaDB with a transactional SQLite cosine index while retaining ONNX, semantic and hybrid search. Adds vector migration/rollback tests and license packaging checks. Remote CI passed for the migration; adds release artifact checks, Docker license inclusion and a redacted history scan. Package publication is still pending.
 
 ## 0.4.1 · Local distribution review
 
