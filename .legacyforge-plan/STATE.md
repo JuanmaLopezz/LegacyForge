@@ -1,5 +1,7 @@
 # Estado operativo · 4 de diciembre de 2026
 
+> Actualización 5 de diciembre: el repositorio es público y contiene LICENSE Apache-2.0, NOTICE y guías de colaboración. La revisión de derechos de terceros, privacidad, seguridad y publicación de paquetes permanece pendiente. El registro siguiente conserva el estado histórico de la validación. Ver [estado comunitario](../docs/COMMUNITY.md).
+
 - MVP A0–A9 y ampliaciones E1–E4 validados localmente. Última entrega: [E4 · distribución para revisión local](../docs/progress/E4.md).
 - Rama `feature/legacyforge`, base `ef9e3f6929a9a0aac47ee5836cb5040e715f3c76`. Nombre LegacyForge provisional.
 - Motor SQLite/FTS5 con extra Chroma/ONNX. CLI, MCP, REST y biblioteca web comparten catálogo y referencias. El webhook de n8n consulta REST con una clave lectora.

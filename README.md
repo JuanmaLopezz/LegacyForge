@@ -8,9 +8,11 @@
 ![Python](https://img.shields.io/badge/Python-3.11%2B-blue)
 ![Platform](https://img.shields.io/badge/platform-IBM%20i-555)
 ![MCP](https://img.shields.io/badge/MCP-read--only-555)
-![Status](https://img.shields.io/badge/status-internal%20review-orange)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+[![CI](https://github.com/JuanmaLopezz/LegacyForge/actions/workflows/ci.yml/badge.svg)](https://github.com/JuanmaLopezz/LegacyForge/actions/workflows/ci.yml)
+![Status](https://img.shields.io/badge/status-early%20development-orange)
 
-> **Development status:** a working local toolkit, validated on synthetic fixtures and documented integration tests. External distribution, licensing and the optional semantic dependency review are still pending. This is not a production-certified IBM i compiler, runtime or deployment tool.
+> **Development status:** a working local toolkit, validated on synthetic fixtures and documented integration tests. The source repository welcomes community contributions under Apache 2.0. Packaged releases remain blocked pending the remaining provenance, privacy and optional semantic dependency reviews. This is not a production-certified IBM i compiler, runtime or deployment tool.
 
 ## What is LegacyForge?
 
@@ -169,8 +171,8 @@ The original `workflow` command creates an impact-to-design ticket. Artifacts re
 Prerequisites: Git, Python 3.11+ with SQLite FTS5, and [uv](https://docs.astral.sh/uv/). Access to the repository and Python dependencies is needed during setup. The synthetic demo runs offline after installation.
 
 ```sh
-git clone https://github.com/JuanmaLopezz/agency-agents-cobol.git
-cd agency-agents-cobol
+git clone https://github.com/JuanmaLopezz/LegacyForge.git
+cd LegacyForge
 uv sync --locked
 uv run legacyforge doctor
 uv run legacyforge kit demo-kit
@@ -346,20 +348,28 @@ LegacyForge is designed for a trusted local operator, not an internet-facing mul
 
 Use authorized source material, protect the local catalog and secrets, and review generated designs and code before use. Backups may contain original documents. Logical deletion is not forensic erasure. Local controls do not establish regulatory compliance.
 
-**Release blocker:** the recorded dependency audit reports four unresolved advisories in ChromaDB 1.5.9, affecting the optional semantic extra. The audit excluding that extra recorded zero known advisories in its audited set at that time; this is not a security guarantee. External release requires a corrected backend or a separately rebuilt and revalidated reduced-scope package, as well as ownership, privacy and license review.
+**Release blocker:** the recorded dependency audit reports four unresolved advisories in ChromaDB 1.5.9, affecting the optional semantic extra. The audit excluding that extra recorded zero known advisories in its audited set at that time; this is not a security guarantee. External release requires a corrected backend or a separately rebuilt and revalidated reduced-scope package, as well as the remaining provenance, privacy and third-party notice review.
 
 [Security review](docs/SECURITY_REVIEW.md) · [Security policy](SECURITY.md) · [Release checklist](docs/RELEASE.md)
 
 ## 13. Roadmap and contribution
 
-The current goal is to turn the locally validated toolkit into a responsibly distributable project, not to claim that all deployment and adoption work is finished.
+The current goal is to build a useful community-driven toolkit for COBOL developers, analysts and IBM i engineers. Public source collaboration is welcome; production deployment and packaged release validation are ongoing.
 
-Next priorities include resolving dependency and distribution blockers, validating real model-driven workflows, expanding dialect fixtures and parser coverage, exercising remote CI and authorized IBM i test environments, and collecting reproducible community feedback after approved publication.
+Next priorities include resolving dependency and distribution blockers, validating real model-driven workflows, expanding dialect fixtures and parser coverage, exercising remote CI and authorized IBM i test environments, and collecting reproducible community feedback.
+
+### Help build LegacyForge
+
+COBOL developers, functional and technical analysts, IBM i administrators, testers and documentation contributors are welcome. You do not need to be an AI specialist. Start with a synthetic dialect example, a reproducible bug, a documentation improvement or a proposal drawn from your experience without sharing proprietary material.
+
+- Browse [issues](https://github.com/JuanmaLopezz/LegacyForge/issues) and [good first issues](https://github.com/JuanmaLopezz/LegacyForge/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
+- Fork the repository, create a branch, and open a pull request using the contribution guide.
+- If you find the project useful, consider starring it on GitHub.
 
 For development guidelines see [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [CHANGELOG.md](CHANGELOG.md) and [ROADMAP.md](docs/ROADMAP.md).
 
 ## License and availability
 
-The current repository is under internal review. No open-source license or external distribution authorization has yet been established. The Python and Claude Code artifacts are prepared for local review; this README does not claim that they are published on PyPI or a plugin marketplace.
+LegacyForge's original material is licensed under [Apache License 2.0](LICENSE), to the extent of the rights held by its licensors. See [NOTICE](NOTICE) for attribution and third-party rights. Dependencies retain their own licenses. Remaining provenance and privacy checks are tracked in the [release checklist](docs/RELEASE.md); no rights in employer-owned or other third-party material are granted by this license. The Python and Claude Code artifacts are prepared for local review, not published on PyPI or a plugin marketplace.
 
 LegacyForge is an independent project. IBM i, Claude Code, Codex and other named technologies belong to their respective owners; no affiliation or endorsement is implied.

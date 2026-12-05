@@ -19,4 +19,4 @@ legacyforge --root demo-kit mcp
 
 The `web` extra adds an authenticated REST API and a browser library for loopback use. The `semantic` extra adds optional ONNX and Chroma retrieval with locally supplied weights. Its distribution is subject to dependency review. Static analysis covers documented language subsets. IBM i compilation and execution require a separately authorized environment.
 
-This package is prepared for internal review. Distribution rights and the license remain under owner review.
+The original LegacyForge source is licensed under Apache-2.0 to the extent of the licensors' rights. Third-party components retain their own terms. This package is prepared for local review only; public package release remains blocked pending dependency, provenance and privacy checks.

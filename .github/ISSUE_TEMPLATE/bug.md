@@ -1,12 +1,17 @@
 ---
 name: Bug report
-about: Describe a reproducible problem using synthetic data
+about: Report a reproducible problem using synthetic data
+labels: bug
 ---
 
-## Version and environment
+## Version, environment and command
 
-## Synthetic example and steps
+## Minimal synthetic example and steps
 
-## Expected and observed result
+## Expected behavior
 
-Report security issues privately as described in SECURITY.md.
+## Actual behavior and relevant output
+
+## Additional context
+
+Report security issues privately as described in SECURITY.md. Remove credentials and customer data.

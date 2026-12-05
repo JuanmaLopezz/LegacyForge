@@ -8,6 +8,8 @@ version = "0.4.1"
 description = "Local evidence retrieval and static impact analysis for IBM i projects"
 requires-python = ">=3.11"
 readme = "docs/PYPI.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
 keywords = ["ibm-i", "cobol", "copybook", "mcp", "static-analysis"]
 classifiers = [
     "Environment :: Console",
@@ -28,7 +30,7 @@ dependencies = [
 legacyforge = "legacyforge.cli:main"
 
 [project.urls]
-Repository = "https://github.com/JuanmaLopezz/agency-agents-cobol"
+Repository = "https://github.com/JuanmaLopezz/LegacyForge"
 
 [project.optional-dependencies]
 semantic = [
@@ -62,7 +64,7 @@ only-include = ["src/legacyforge", "agents", ".claude/agents", "templates", "sta
 "CLAUDE.md" = "legacyforge/kit/CLAUDE.md"
 
 [tool.hatch.build.targets.sdist]
-only-include = ["src", "agents", ".claude/agents", "templates", "standards", "config/project_config.yaml", "examples/demo", "AGENTS.md", "CLAUDE.md", "pyproject.toml", "README.md", "README.es.md", "docs/PYPI.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SECURITY.md", "CHANGELOG.md", "tests", "scripts", "benchmarks", "uv.lock", "Dockerfile", ".dockerignore", "compose.yaml", "deploy", "docs/WEB.md", "docs/KNOWLEDGE.md", "docs/SECURITY_REVIEW.md", "docs/progress/E1.md", "docs/progress/E2.md", "docs/progress/E3.md"]
+only-include = ["src", "agents", ".claude/agents", "templates", "standards", "config/project_config.yaml", "examples/demo", "AGENTS.md", "CLAUDE.md", "pyproject.toml", "README.md", "README.es.md", "LICENSE", "NOTICE", "docs/PYPI.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SECURITY.md", "CHANGELOG.md", "tests", "scripts", "benchmarks", "uv.lock", "Dockerfile", ".dockerignore", "compose.yaml", "deploy", "docs/WEB.md", "docs/KNOWLEDGE.md", "docs/SECURITY_REVIEW.md", "docs/progress/E1.md", "docs/progress/E2.md", "docs/progress/E3.md"]
 
 [tool.ruff]
 target-version = "py311"

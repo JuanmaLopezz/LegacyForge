@@ -1,5 +1,17 @@
-# Security reporting
+# Security policy
 
-Report suspected issues privately to the repository owner through an authorized internal channel. Include the affected version, component and observed impact using synthetic data. Keep credentials, private code and customer documents out of issue reports. Rotate a potentially exposed credential through its issuing service.
+## Supported scope
 
-The supported configuration is a single local operator using a trusted project directory. Client-side cloud transmission requires separate authorization. See the [current review](docs/SECURITY_REVIEW.md) for advisories and distribution gates.
+LegacyForge is an early-development local toolkit for a trusted operator using an authorized project directory. It is not a production-certified IBM i deployment tool or an internet-facing multi-tenant service. The current development line is 0.4.x; no stable package release or guaranteed support window is offered.
+
+## Reporting vulnerabilities
+
+Use the repository's [Security tab](https://github.com/JuanmaLopezz/LegacyForge/security) to report privately if private vulnerability reporting is enabled. Otherwise contact the maintainer privately through a contact method listed on the [GitHub profile](https://github.com/JuanmaLopezz). Do not post exploit details, credentials, customer files or proprietary source in a public issue.
+
+Include affected version, component, impact, reproducible steps with synthetic data, and any proposed fix. Rotate potentially exposed credentials through their issuing service. Maintainers will review reports as capacity permits; no fixed response SLA is promised.
+
+## Known release blockers
+
+The December 4, 2026 dependency audit recorded four unresolved advisories in ChromaDB 1.5.9. The optional semantic extra remains unsuitable for packaged release until corrected or removed from a rebuilt and revalidated candidate. Prefer default FTS5 retrieval. See the [security review](docs/SECURITY_REVIEW.md) and [release checklist](docs/RELEASE.md).
+
+Source publication and Apache licensing do not certify the safety of any installation. Model-client cloud transmission requires authorization; protect local catalogs and secrets and review generated outputs.

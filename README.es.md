@@ -7,9 +7,11 @@
 ![Versión](https://img.shields.io/badge/version-0.4.1-blue)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-blue)
 ![MCP](https://img.shields.io/badge/MCP-read--only-555)
-![Estado](https://img.shields.io/badge/status-internal%20review-orange)
+[![Licencia Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+[![CI](https://github.com/JuanmaLopezz/LegacyForge/actions/workflows/ci.yml/badge.svg)](https://github.com/JuanmaLopezz/LegacyForge/actions/workflows/ci.yml)
+![Estado](https://img.shields.io/badge/status-early%20development-orange)
 
-> **Estado del proyecto:** herramienta local funcional, validada mediante fuentes sintéticas y pruebas de integración documentadas. La distribución externa, la licencia y la revisión de la dependencia semántica opcional siguen pendientes. No es un compilador, entorno de ejecución ni sistema de despliegue certificado para IBM i.
+> **Estado del proyecto:** herramienta local funcional, validada mediante fuentes sintéticas y pruebas de integración documentadas. El repositorio público recibe contribuciones bajo Apache 2.0. La publicación de paquetes sigue bloqueada por la revisión de procedencia, privacidad y dependencia semántica opcional. No es un compilador, entorno de ejecución ni sistema de despliegue certificado para IBM i.
 
 ## Qué es LegacyForge
 
@@ -153,8 +155,8 @@ El comando original `workflow` genera un diseño basado en impacto. La revisión
 Requisitos: Git, Python 3.11+ con SQLite FTS5 y [uv](https://docs.astral.sh/uv/). La instalación necesita acceso a las dependencias; después la demo sintética funciona offline.
 
 ```sh
-git clone https://github.com/JuanmaLopezz/agency-agents-cobol.git
-cd agency-agents-cobol
+git clone https://github.com/JuanmaLopezz/LegacyForge.git
+cd LegacyForge
 uv sync --locked
 uv run legacyforge doctor
 uv run legacyforge kit demo-kit
@@ -306,12 +308,16 @@ Las pruebas opcionales de navegador y semántica requieren sus prerrequisitos do
 
 LegacyForge está diseñado para un operador local de confianza, no para un servicio multiusuario expuesto a Internet. Delimita rutas, separa credenciales, exige operaciones de escritura explícitas y trata las fuentes recuperadas como datos. No realiza despliegues ni ejecuciones en producción IBM i. Las copias del catálogo pueden incluir documentos originales; el borrado lógico no es borrado forense. Los controles locales no acreditan cumplimiento normativo.
 
-La auditoría registra cuatro avisos abiertos en ChromaDB 1.5.9. La auditoría sin el extra semántico registró cero avisos conocidos en su conjunto de paquetes en esa fecha, sin constituir una garantía de seguridad. Antes de distribuir se requiere una corrección o reconstrucción y nueva validación de un candidato sin ese extra, además de revisar derechos, privacidad y licencia.
+La auditoría registra cuatro avisos abiertos en ChromaDB 1.5.9. La auditoría sin el extra semántico registró cero avisos conocidos en su conjunto de paquetes en esa fecha, sin constituir una garantía de seguridad. Antes de distribuir se requiere una corrección o reconstrucción y nueva validación de un candidato sin ese extra, además de completar las revisiones de procedencia, privacidad y avisos de terceros.
 
-Próximos objetivos: cerrar los bloqueos de publicación, validar workflows con modelos reales, ampliar cobertura de dialectos, ejecutar CI remota y pruebas IBM i autorizadas y recoger contribuciones reproducibles tras la publicación aprobada.
+Próximos objetivos: cerrar los bloqueos de publicación, validar workflows con modelos reales, ampliar cobertura de dialectos, ejecutar CI remota y pruebas IBM i autorizadas y recoger contribuciones reproducibles de la comunidad.
+
+### Construyamos LegacyForge entre todos
+
+Invitamos a programadores y analistas COBOL, profesionales IBM i, QA y documentalistas a proponer mejoras, ejemplos sintéticos, correcciones y documentación. No es necesario ser especialista en IA. Consulta las [issues](https://github.com/JuanmaLopezz/LegacyForge/issues), crea un fork y abre una pull request según la guía de contribución. Si te resulta interesante, puedes dejar una estrella en GitHub.
 
 [Seguridad](docs/SECURITY_REVIEW.md) · [Política de seguridad](SECURITY.md) · [Release](docs/RELEASE.md) · [Roadmap](docs/ROADMAP.md) · [Contribuciones](CONTRIBUTING.md) · [Changelog](CHANGELOG.md).
 
-**Licencia:** uso interno en revisión. No existe todavía una licencia open source ni autorización de distribución externa. Los artefactos Python y Claude Code se han preparado para revisión local, no se afirma que estén publicados en PyPI o marketplaces.
+**Licencia:** el material original de LegacyForge se ofrece bajo [Apache 2.0](LICENSE), en la medida de los derechos de sus licenciantes. Consulta [NOTICE](NOTICE) para atribución y derechos de terceros. Las dependencias conservan sus licencias. La revisión de procedencia y privacidad continúa; no se conceden derechos sobre material empresarial o ajeno. Los artefactos Python y Claude Code no están publicados en PyPI o marketplaces.
 
 LegacyForge es un proyecto independiente, sin afiliación ni respaldo implícito de los titulares de las tecnologías mencionadas.

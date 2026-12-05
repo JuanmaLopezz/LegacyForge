@@ -3,7 +3,7 @@
 Este ZIP contiene instrucciones, objetivos, módulos y plantillas de ejecución; **no** el código funcional de LegacyForge. No modifica GitHub. Preserva el alcance del prompt maestro por funcionalidades, priorizando un MVP y manteniendo las ampliaciones como backlog.
 
 ## Instalación
-1. Abre o clona `JuanmaLopezz/agency-agents-cobol` en Astra/Codex.
+1. Abre o clona `JuanmaLopezz/LegacyForge` en Astra/Codex.
 2. Extrae el directorio oculto `.legacyforge-plan/` dentro de la raíz del repo. Este README puede quedar fuera del repositorio. No reemplaces AGENTS.md ni CLAUDE.md existentes.
 3. Asegúrate de que Astra tiene acceso de lectura a `JuanmaLopezz/DocuSense` y `JuanmaLopezz/askmydocs` (en un entorno local también puedes clonar ambos en directorios hermanos). No compartas credenciales por chat.
 4. Copia la orden siguiente como tarea inicial o como objetivo del modo Goal si está disponible en tu versión. No pegues todos los módulos.

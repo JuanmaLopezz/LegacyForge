@@ -1,5 +1,7 @@
 # Evidencias de implementación
 
+> Actualización 2026-12-05: la licencia y colaboración pública se han preparado después del cierre técnico A0–E4. Ver [estado comunitario](COMMUNITY.md). Los informes históricos no se han reescrito y la publicación de paquetes continúa bloqueada.
+
 [Estado vigente](../.legacyforge-plan/STATE.md) · [Alcance completo](ROADMAP.md)
 
 La revisión de cierre A0–E4 confirmó el uso local y mantuvo bloqueada la publicación. Se repitieron 58 pruebas, la instalación desde sdist, Twine y la integración real de Compose y n8n tras corregir el contexto Docker. [Pendientes de publicación](../.legacyforge-plan/STATE.md#pendientes-antes-de-publicar).
