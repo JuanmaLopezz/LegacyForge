@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · Community and semantic backend candidate
+
+Adds Apache-2.0 community contribution infrastructure and proposes replacing ChromaDB with a transactional SQLite cosine index while retaining ONNX, semantic and hybrid search. Adds vector migration/rollback tests and license packaging checks. Fresh CI and release validation required.
+
 ## 0.4.1 · Local distribution review
 
 Adds a standalone package description for PyPI, a Claude Code plugin build, and local checks for index installation and plugin loading.

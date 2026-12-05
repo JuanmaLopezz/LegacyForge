@@ -12,7 +12,7 @@
 [![CI](https://github.com/JuanmaLopezz/LegacyForge/actions/workflows/ci.yml/badge.svg)](https://github.com/JuanmaLopezz/LegacyForge/actions/workflows/ci.yml)
 ![Status](https://img.shields.io/badge/status-early%20development-orange)
 
-> **Development status:** a working local toolkit, validated on synthetic fixtures and documented integration tests. The source repository welcomes community contributions under Apache 2.0. Packaged releases remain blocked pending the remaining provenance, privacy and optional semantic dependency reviews. This is not a production-certified IBM i compiler, runtime or deployment tool.
+> **Development status:** a working local toolkit, validated on synthetic fixtures and documented integration tests. The source repository welcomes community contributions under Apache 2.0. Packaged releases remain blocked pending the remaining provenance, privacy and fresh dependency and regression reviews. This is not a production-certified IBM i compiler, runtime or deployment tool.
 
 ## What is LegacyForge?
 
@@ -53,7 +53,7 @@ flowchart TD
     DOC["Documents and exported source members"] --> K["Knowledge engine"]
     SRC["COBOL / CL / SQL source set"] --> A["Static analyzer"]
     K --> DB["SQLite + FTS5"]
-    K -. optional .-> V["Local ONNX embeddings + Chroma"]
+    K -. optional .-> V["Local ONNX embeddings + SQLite"]
     A --> G["Symbol and dependency snapshot"]
     DB --> W["Evidence-driven review workflows"]
     G --> W
@@ -120,12 +120,12 @@ Every retrieved fragment carries document identity, content hash, revision and l
 **Search modes**
 
 - **FTS5:** local lexical retrieval, with no model or API key.
-- **Semantic:** optional local ONNX embeddings and Chroma vector storage.
+- **Semantic:** optional local ONNX embeddings and SQLite vector storage.
 - **Hybrid:** combines lexical and cosine-similarity rankings.
 
 The semantic index is rebuilt after catalog changes; model changes require rebuilding. Old XLS, OCR and visual interpretation are not supported. XLSX uses cached formula values. Exported EBCDIC text requires an appropriate encoding.
 
-**Important:** the optional semantic extra remains blocked for external distribution due to unresolved ChromaDB advisories. Use the default FTS5 path for the initial local demo. See [knowledge engine](docs/KNOWLEDGE.md) and [security review](docs/SECURITY_REVIEW.md).
+**Semantic backend migration:** this candidate removes ChromaDB and uses SQLite exact cosine ranking. Rebuild with the same trusted model directory after upgrading. Default FTS5 remains available without models. Packaged release remains subject to fresh tests and dependency audit. See [knowledge engine](docs/KNOWLEDGE.md) and [security review](docs/SECURITY_REVIEW.md).
 
 ## 3. COBOL and IBM i source intelligence
 
@@ -348,7 +348,7 @@ LegacyForge is designed for a trusted local operator, not an internet-facing mul
 
 Use authorized source material, protect the local catalog and secrets, and review generated designs and code before use. Backups may contain original documents. Logical deletion is not forensic erasure. Local controls do not establish regulatory compliance.
 
-**Release blocker:** the recorded dependency audit reports four unresolved advisories in ChromaDB 1.5.9, affecting the optional semantic extra. The audit excluding that extra recorded zero known advisories in its audited set at that time; this is not a security guarantee. External release requires a corrected backend or a separately rebuilt and revalidated reduced-scope package, as well as the remaining provenance, privacy and third-party notice review.
+**Release status:** the historical audit found four advisories in ChromaDB 1.5.9. This candidate replaces ChromaDB with a transactional SQLite vector index, preserving local semantic and hybrid retrieval. Its exact search scans the available vectors; performance on large corpora has not been benchmarked. Fresh full dependency audit, packaging and regression checks, provenance and privacy review remain required before release.
 
 [Security review](docs/SECURITY_REVIEW.md) · [Security policy](SECURITY.md) · [Release checklist](docs/RELEASE.md)
 

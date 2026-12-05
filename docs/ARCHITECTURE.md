@@ -6,7 +6,7 @@ La CLI crea un Workspace con una raíz autorizada y un identificador de proyecto
 |---|---|
 | workspace, contracts | Confinamiento, IDs, límites, referencias, evidencia estructurada |
 | readers, knowledge | Extracción con localizadores, transacción SQLite, almacenamiento compartido por contenido y FTS5 |
-| vectors | Extra local. ONNX y Chroma con modelo identificado por hash, generación y reconciliación |
+| vectors | Extra local. ONNX y almacenamiento vectorial SQLite transaccional con modelo identificado por hash, generación y reconciliación |
 | analysis | Lexer conservador, instantánea de símbolos y aristas, impacto directo y transitivo |
 | workflows | Verifica hash y cita, produce diseño y manifiesto por ticket, conserva verificaciones y aprobación pendientes |
 | cli, mcp_server | Adaptadores del mismo núcleo; MCP usa el transporte stdio del SDK oficial |

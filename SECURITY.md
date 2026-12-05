@@ -12,6 +12,6 @@ Include affected version, component, impact, reproducible steps with synthetic d
 
 ## Known release blockers
 
-The December 4, 2026 dependency audit recorded four unresolved advisories in ChromaDB 1.5.9. The optional semantic extra remains unsuitable for packaged release until corrected or removed from a rebuilt and revalidated candidate. Prefer default FTS5 retrieval. See the [security review](docs/SECURITY_REVIEW.md) and [release checklist](docs/RELEASE.md).
+The December 4, 2026 dependency audit recorded four unresolved advisories in ChromaDB 1.5.9. This candidate removes ChromaDB in favor of local SQLite cosine search. The change requires fresh full dependency, regression and packaging checks before release. Default FTS5 requires no model. See the [security review](docs/SECURITY_REVIEW.md) and [release checklist](docs/RELEASE.md).
 
 Source publication and Apache licensing do not certify the safety of any installation. Model-client cloud transmission requires authorization; protect local catalogs and secrets and review generated outputs.

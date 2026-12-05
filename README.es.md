@@ -11,7 +11,7 @@
 [![CI](https://github.com/JuanmaLopezz/LegacyForge/actions/workflows/ci.yml/badge.svg)](https://github.com/JuanmaLopezz/LegacyForge/actions/workflows/ci.yml)
 ![Estado](https://img.shields.io/badge/status-early%20development-orange)
 
-> **Estado del proyecto:** herramienta local funcional, validada mediante fuentes sintéticas y pruebas de integración documentadas. El repositorio público recibe contribuciones bajo Apache 2.0. La publicación de paquetes sigue bloqueada por la revisión de procedencia, privacidad y dependencia semántica opcional. No es un compilador, entorno de ejecución ni sistema de despliegue certificado para IBM i.
+> **Estado del proyecto:** herramienta local funcional, validada mediante fuentes sintéticas y pruebas de integración documentadas. El repositorio público recibe contribuciones bajo Apache 2.0. La publicación de paquetes sigue bloqueada por la revisión de procedencia, privacidad y nuevas pruebas y auditoría de dependencias. No es un compilador, entorno de ejecución ni sistema de despliegue certificado para IBM i.
 
 ## Qué es LegacyForge
 
@@ -50,7 +50,7 @@ flowchart TD
     DOC["Documentos y fuentes exportadas"] --> K["Motor de conocimiento"]
     SRC["Fuentes COBOL / CL / SQL"] --> A["Analizador estático"]
     K --> DB["SQLite + FTS5"]
-    K -. opcional .-> V["ONNX local + Chroma"]
+    K -. opcional .-> V["ONNX local + SQLite"]
     A --> G["Grafo de dependencias"]
     DB --> W["Workflows de revisión"]
     G --> W
@@ -115,12 +115,12 @@ Cada fragmento conserva identidad, SHA-256, versión y ubicación. El catálogo 
 Estrategias disponibles:
 
 - **FTS5:** búsqueda léxica local sin claves ni modelos.
-- **Semántica:** embeddings ONNX locales y almacenamiento Chroma opcional.
+- **Semántica:** embeddings ONNX locales y almacenamiento vectorial SQLite opcional.
 - **Híbrida:** combinación de posiciones léxicas y similitud coseno.
 
 Es necesario reconstruir el índice vectorial tras cambiar el catálogo o modelo. No se admite XLS antiguo, OCR ni interpretación visual. XLSX utiliza valores de fórmulas en caché; el texto EBCDIC requiere seleccionar una codificación apropiada.
 
-**La distribución del extra semántico está bloqueada por avisos pendientes de ChromaDB.** Utiliza FTS5 para la demo inicial. [Motor documental](docs/KNOWLEDGE.md) · [Seguridad](docs/SECURITY_REVIEW.md).
+**Migración semántica:** este candidato sustituye ChromaDB por vectores en SQLite con búsqueda coseno exacta. Reconstruye el índice con el modelo local de confianza tras actualizar. FTS5 sigue funcionando sin modelos. La publicación exige nuevas pruebas y auditoría. [Motor documental](docs/KNOWLEDGE.md) · [Seguridad](docs/SECURITY_REVIEW.md).
 
 ## 4. Analizador de código y dependencias
 
@@ -308,7 +308,7 @@ Las pruebas opcionales de navegador y semántica requieren sus prerrequisitos do
 
 LegacyForge está diseñado para un operador local de confianza, no para un servicio multiusuario expuesto a Internet. Delimita rutas, separa credenciales, exige operaciones de escritura explícitas y trata las fuentes recuperadas como datos. No realiza despliegues ni ejecuciones en producción IBM i. Las copias del catálogo pueden incluir documentos originales; el borrado lógico no es borrado forense. Los controles locales no acreditan cumplimiento normativo.
 
-La auditoría registra cuatro avisos abiertos en ChromaDB 1.5.9. La auditoría sin el extra semántico registró cero avisos conocidos en su conjunto de paquetes en esa fecha, sin constituir una garantía de seguridad. Antes de distribuir se requiere una corrección o reconstrucción y nueva validación de un candidato sin ese extra, además de completar las revisiones de procedencia, privacidad y avisos de terceros.
+La auditoría histórica registró cuatro avisos abiertos en ChromaDB 1.5.9. Este candidato lo sustituye por un índice vectorial transaccional SQLite. La búsqueda exacta recorre los vectores disponibles; no hay mediciones de escalabilidad. Antes de distribuir se requiere una auditoría completa actualizada, pruebas de regresión y empaquetado, y completar la revisión de procedencia, privacidad y avisos de terceros.
 
 Próximos objetivos: cerrar los bloqueos de publicación, validar workflows con modelos reales, ampliar cobertura de dialectos, ejecutar CI remota y pruebas IBM i autorizadas y recoger contribuciones reproducibles de la comunidad.
 

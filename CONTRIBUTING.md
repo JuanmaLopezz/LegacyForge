@@ -27,7 +27,7 @@ uv run pytest -q
 uv run python benchmarks/evaluate.py
 ```
 
-If changing canonical role profiles, regenerate adapters with `python scripts/sync_agents.py`. Use the default FTS5 configuration; the optional Chroma semantic extra is subject to unresolved security advisories. See [SECURITY.md](SECURITY.md).
+If changing canonical role profiles, regenerate adapters with `python scripts/sync_agents.py`. Use default FTS5 for basic development. The optional semantic extra uses local ONNX and the proposed SQLite vector backend; use trusted model weights. See [SECURITY.md](SECURITY.md).
 
 ## Pull requests
 
