@@ -4,14 +4,14 @@
 
 [English — documentación principal](README.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Evidencias](docs/IMPLEMENTATION_STATUS.md) · [Hoja de ruta](docs/ROADMAP.md)
 
-![Versión](https://img.shields.io/badge/version-0.4.1-blue)
+![Versión](https://img.shields.io/badge/version-0.4.2-blue)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-blue)
 ![MCP](https://img.shields.io/badge/MCP-read--only-555)
 [![Licencia Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![CI](https://github.com/JuanmaLopezz/LegacyForge/actions/workflows/ci.yml/badge.svg)](https://github.com/JuanmaLopezz/LegacyForge/actions/workflows/ci.yml)
 ![Estado](https://img.shields.io/badge/status-early%20development-orange)
 
-> **Estado del proyecto:** herramienta local funcional, validada mediante fuentes sintéticas y pruebas de integración documentadas. El repositorio público recibe contribuciones bajo Apache 2.0. La publicación de paquetes sigue bloqueada por la revisión de procedencia, privacidad y nuevas pruebas y auditoría de dependencias. No es un compilador, entorno de ejecución ni sistema de despliegue certificado para IBM i.
+> **Estado del proyecto:** herramienta local funcional, validada mediante fuentes sintéticas y pruebas de integración documentadas. El repositorio público recibe contribuciones bajo Apache 2.0. La publicación de paquetes sigue bloqueada por la revisión de procedencia, privacidad y comprobaciones finales de release. No es un compilador, entorno de ejecución ni sistema de despliegue certificado para IBM i.
 
 ## Qué es LegacyForge
 
@@ -120,7 +120,7 @@ Estrategias disponibles:
 
 Es necesario reconstruir el índice vectorial tras cambiar el catálogo o modelo. No se admite XLS antiguo, OCR ni interpretación visual. XLSX utiliza valores de fórmulas en caché; el texto EBCDIC requiere seleccionar una codificación apropiada.
 
-**Migración semántica:** este candidato sustituye ChromaDB por vectores en SQLite con búsqueda coseno exacta. Reconstruye el índice con el modelo local de confianza tras actualizar. FTS5 sigue funcionando sin modelos. La publicación exige nuevas pruebas y auditoría. [Motor documental](docs/KNOWLEDGE.md) · [Seguridad](docs/SECURITY_REVIEW.md).
+**Migración semántica (0.4.2):** LegacyForge sustituye ChromaDB por vectores en SQLite con búsqueda coseno exacta. Reconstruye el índice con el modelo local de confianza tras actualizar. FTS5 sigue funcionando sin modelos. La migración superó CI remota; consulta las evidencias de release. [Motor documental](docs/KNOWLEDGE.md) · [Seguridad](docs/SECURITY_REVIEW.md).
 
 ## 4. Analizador de código y dependencias
 
@@ -278,7 +278,11 @@ El plan de desarrollo emplea módulos por tarea y registros persistentes para li
 
 ## 11. Validación y madurez
 
-La versión 0.4.1 documenta, a 4 de diciembre de 2026:
+### Línea de desarrollo 0.4.2
+
+La migración a SQLite superó [GitHub Actions](https://github.com/JuanmaLopezz/LegacyForge/actions/runs/47510213073) el 5 de diciembre: 58 pruebas correctas, 3 omitidas, 60 dependencias auditadas sin avisos conocidos, construcción de wheel/sdist/plugin, comprobación de licencia e instalación aislada con CLI/MCP. Cada revisión posterior tiene su propia CI. [Evidencia de release](docs/progress/E5.md).
+
+### Evidencia histórica 0.4.1 (4 de diciembre de 2026):
 
 | Comprobación | Resultado registrado |
 |---|---|
@@ -292,7 +296,7 @@ La versión 0.4.1 documenta, a 4 de diciembre de 2026:
 | Evaluación sintética original | 4/4 citas y 4/4 aristas esperadas |
 | Inventario | SBOM CycloneDX de 102 componentes |
 
-Son resultados registrados en el repositorio, no certificación independiente ni evidencia de adopción productiva. Quedan pendientes CI remota, inferencia real de agentes, recepción real Langfuse, compilación GnuCOBOL y compilación/ejecución IBM i.
+Son resultados registrados en el repositorio, no certificación independiente ni evidencia de adopción productiva. Quedan pendientes inferencia real de agentes, recepción real Langfuse, compilación GnuCOBOL y compilación/ejecución IBM i.
 
 ```sh
 uv sync --locked
@@ -308,9 +312,9 @@ Las pruebas opcionales de navegador y semántica requieren sus prerrequisitos do
 
 LegacyForge está diseñado para un operador local de confianza, no para un servicio multiusuario expuesto a Internet. Delimita rutas, separa credenciales, exige operaciones de escritura explícitas y trata las fuentes recuperadas como datos. No realiza despliegues ni ejecuciones en producción IBM i. Las copias del catálogo pueden incluir documentos originales; el borrado lógico no es borrado forense. Los controles locales no acreditan cumplimiento normativo.
 
-La auditoría histórica registró cuatro avisos abiertos en ChromaDB 1.5.9. Este candidato lo sustituye por un índice vectorial transaccional SQLite. La búsqueda exacta recorre los vectores disponibles; no hay mediciones de escalabilidad. Antes de distribuir se requiere una auditoría completa actualizada, pruebas de regresión y empaquetado, y completar la revisión de procedencia, privacidad y avisos de terceros.
+La auditoría histórica registró cuatro avisos abiertos en ChromaDB 1.5.9. La línea de desarrollo actual lo sustituye por un índice vectorial transaccional SQLite. La búsqueda exacta recorre los vectores disponibles; no hay mediciones de escalabilidad. La migración superó auditoría y empaquetado remotos. Antes de distribuir quedan la revisión de procedencia y privacidad y las comprobaciones finales de los artefactos.
 
-Próximos objetivos: cerrar los bloqueos de publicación, validar workflows con modelos reales, ampliar cobertura de dialectos, ejecutar CI remota y pruebas IBM i autorizadas y recoger contribuciones reproducibles de la comunidad.
+Próximos objetivos: cerrar los bloqueos de publicación, validar workflows con modelos reales, ampliar cobertura de dialectos, mantener CI remota y ejecutar pruebas IBM i autorizadas y recoger contribuciones reproducibles de la comunidad.
 
 ### Construyamos LegacyForge entre todos
 

@@ -1,6 +1,8 @@
 **
 !Dockerfile
 !pyproject.toml
+!LICENSE
+!NOTICE
 !uv.lock
 !README.md
 !README.es.md

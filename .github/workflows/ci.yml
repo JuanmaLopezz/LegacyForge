@@ -14,16 +14,21 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: astral-sh/setup-uv@e92bafb6253dcd438e0484186d7669ea7a8ca1cc # v6.4.3
         with:
           version: "0.13.8"
-      - run: uv sync --locked --python 3.11 --extra web
+      - run: uv sync --locked --python 3.11 --extra web --extra semantic
+      - run: uv run --locked python scripts/check_release_hygiene.py
+      - run: uv run --locked python -c "import numpy, onnxruntime, tokenizers"
       - run: uv run --locked ruff format --check src scripts tests benchmarks
       - run: uv run --locked ruff check src scripts tests benchmarks
       - run: uv run --locked pytest -q
       - run: uv run --locked python benchmarks/evaluate.py
       - run: uv audit --locked
       - run: uv build --out-dir dist
+      - run: uvx --from twine==7.0.0 twine check --strict dist/*.whl dist/*.tar.gz
+      - run: uv export --locked --format cyclonedx1.5 --all-extras --no-dev -o dist/sbom.cdx.json
       - run: uv run python scripts/build_plugin.py
       - name: Check distribution license metadata
         run: |
@@ -50,3 +55,23 @@ jobs:
           uv venv --python 3.11 "$RUNNER_TEMP/lf-wheel"
           uv pip install --python "$RUNNER_TEMP/lf-wheel/bin/python" dist/*.whl
           "$RUNNER_TEMP/lf-wheel/bin/python" -I scripts/smoke_install.py
+
+      - name: Build and smoke-test the local Docker image
+        run: |
+          docker build -t legacyforge:ci .
+          docker run --rm legacyforge:ci doctor
+      - name: Record distribution hashes
+        run: |
+          cd dist
+          sha256sum *.whl *.tar.gz *.zip sbom.cdx.json > SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: legacyforge-validated-build
+          path: |
+            dist/*.whl
+            dist/*.tar.gz
+            dist/*.zip
+            dist/sbom.cdx.json
+            dist/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 30
