@@ -35,6 +35,10 @@ CREATE TABLE IF NOT EXISTS vector_state (
     synced INTEGER NOT NULL, model TEXT
 );
 INSERT OR IGNORE INTO vector_state VALUES(1,0,-1,NULL);
+CREATE TABLE IF NOT EXISTS embedding_vectors (
+    chunk_id TEXT PRIMARY KEY REFERENCES chunks(id) ON DELETE CASCADE,
+    vector BLOB NOT NULL
+);
 CREATE VIRTUAL TABLE IF NOT EXISTS terms USING fts5(text, content=chunks, content_rowid=rowid);
 CREATE TRIGGER IF NOT EXISTS chunks_ai AFTER INSERT ON chunks BEGIN
     UPDATE vector_state SET generation=generation+1;
