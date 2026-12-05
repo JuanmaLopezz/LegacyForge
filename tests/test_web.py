@@ -129,7 +129,9 @@ def test_legacy_catalog_upgrade(tmp_path):
 
 @pytest.mark.skipif("LEGACYFORGE_TEST_MODEL" not in os.environ, reason="local model required")
 def test_rest_semantic_search(tmp_path):
-    pytest.importorskip("chromadb")
+    pytest.importorskip("onnxruntime")
+    pytest.importorskip("tokenizers")
+    pytest.importorskip("numpy")
     from legacyforge.vectors import Encoder, Vectors
 
     engine = Knowledge(Workspace(tmp_path, "semantic"))

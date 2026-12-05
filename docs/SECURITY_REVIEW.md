@@ -1,5 +1,7 @@
 # Revisión de procedencia y seguridad
 
+> Candidato posterior al 5 de diciembre: se propone retirar ChromaDB y conservar embeddings ONNX con búsqueda coseno exacta en SQLite. El informe histórico se conserva; el cambio requiere una auditoría completa y pruebas nuevas. No se afirma que el resto de dependencias estén libres de avisos.
+
 > Actualización 2026-12-05: el repositorio es público y se ha adoptado Apache-2.0 para el material que sus licenciantes tienen derecho a licenciar. El análisis histórico siguiente no acredita titularidad ni elimina los bloqueos de publicación de paquetes. [Estado comunitario](COMMUNITY.md).
 
 La agencia declara uso interno. DocuSense carece de fichero de licencia en la revisión auditada. askmydocs declara MIT en README y carece de LICENSE en su árbol. La autoría de commits no acredita por sí sola derechos de distribución. Se conservan referencias, requisitos funcionales y pruebas de comportamiento. La incorporación literal de código externo y la distribución quedan pendientes de revisión por el titular. Plan de revisión en [MIGRATION](MIGRATION.md).

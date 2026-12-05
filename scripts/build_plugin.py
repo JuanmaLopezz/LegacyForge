@@ -25,6 +25,9 @@ def build(wheel: Path, version: str):
     }
     files = {".claude-plugin/plugin.json": json.dumps(manifest, indent=2) + "\n"}
     with ZipFile(wheel) as package:
+        for name in ("LICENSE", "NOTICE"):
+            path = next(p for p in package.namelist() if p.endswith(f".dist-info/licenses/{name}"))
+            files[name] = package.read(path)
         for path in package.namelist():
             if not path.startswith(prefix) or not path.endswith(".md"):
                 continue

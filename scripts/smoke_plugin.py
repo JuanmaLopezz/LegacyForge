@@ -18,6 +18,7 @@ def smoke(bundle, claude):
         project = root / "project fixture"
         project.mkdir()
         with ZipFile(bundle) as archive:
+            assert {"LICENSE", "NOTICE"} <= set(archive.namelist())
             archive.extractall(plugin)
         env = {
             key: value

@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling>=1.26,<2"]
+requires = ["hatchling>=1.27,<2"]
 build-backend = "hatchling.build"
 
 [project]
@@ -34,7 +34,6 @@ Repository = "https://github.com/JuanmaLopezz/LegacyForge"
 
 [project.optional-dependencies]
 semantic = [
-    "chromadb>=1.1,<2",
     "numpy>=1.26,<3",
     "onnxruntime>=1.20,<2",
     "tokenizers>=0.21,<1",

@@ -1,6 +1,8 @@
 name: Local toolkit checks
 on:
   pull_request:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,13 +17,34 @@ jobs:
       - uses: astral-sh/setup-uv@e92bafb6253dcd438e0484186d7669ea7a8ca1cc # v6.4.3
         with:
           version: "0.13.8"
-      - run: uv sync --locked --python 3.11
+      - run: uv sync --locked --python 3.11 --extra web
       - run: uv run --locked ruff format --check src scripts tests benchmarks
       - run: uv run --locked ruff check src scripts tests benchmarks
       - run: uv run --locked pytest -q
       - run: uv run --locked python benchmarks/evaluate.py
-      - run: uv audit --locked --no-extra semantic
+      - run: uv audit --locked
       - run: uv build --out-dir dist
+      - run: uv run python scripts/build_plugin.py
+      - name: Check distribution license metadata
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          from tarfile import open as tar_open
+          wheel = next(Path("dist").glob("*.whl"))
+          with ZipFile(wheel) as archive:
+              names = archive.namelist()
+              assert any(p.endswith(".dist-info/licenses/LICENSE") for p in names)
+              assert any(p.endswith(".dist-info/licenses/NOTICE") for p in names)
+              metadata = archive.read(next(p for p in names if p.endswith(".dist-info/METADATA")))
+              assert b"License-Expression: Apache-2.0" in metadata
+              assert b"Requires-Dist: chromadb" not in metadata
+          with tar_open(next(Path("dist").glob("*.tar.gz"))) as archive:
+              assert any(p.endswith("/LICENSE") for p in archive.getnames())
+              assert any(p.endswith("/NOTICE") for p in archive.getnames())
+          with ZipFile(next(Path("dist").glob("*.zip"))) as archive:
+              assert {"LICENSE", "NOTICE"} <= set(archive.namelist())
+          PY
       - name: Install wheel and exercise the bundled example
         run: |
           uv venv --python 3.11 "$RUNNER_TEMP/lf-wheel"
