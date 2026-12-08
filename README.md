@@ -197,6 +197,7 @@ flowchart LR
 Changing LEDGER directly affects POSTBATCH and UPDATEBAL; RUNPOST is a transitive dependent. The search retrieves synthetic functional documentation, and the workflow creates a design ticket combining source and graph evidence. Inspect the result in `demo-kit/workspaces/<project-key>/LF-001/`.
 
 Use an unused kit and ticket name when repeating the example. For a read-only impact investigation, stop after `impact`. With a locally installed wheel, omit the `uv run` prefix.
+For a separate example of reading a proposed review without treating it as a root-cause finding, see [the synthetic incident walkthrough](docs/SYNTHETIC_INCIDENT.md).
 
 ## 6. Command-line reference
 
